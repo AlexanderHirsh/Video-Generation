@@ -23,9 +23,9 @@
    6.0
   ],
   "generator_header": [
-   84.0,
-   122.0,
-   42.0
+   61.85813838845123,
+   150.2220991967746,
+   48.0
   ],
   "route": "route.json points"
  },
@@ -36,7 +36,7 @@
   "pulses": "[{t0, dir +1 paced / -1 sensed, speed_mm_s}] travelling glow"
  },
  "audit": {
-  "length_mm": 385.9,
+  "length_mm": 430.2,
   "min_clearance_mm": 1.31,
   "worst_at": [
    20.8,

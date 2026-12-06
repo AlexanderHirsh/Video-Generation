@@ -1,0 +1,23 @@
+{
+ "name": "vein",
+ "units": "mm",
+ "variants": {
+  "default": [
+   "vein.glb"
+  ],
+  "cut": [
+   "vein_cut.glb"
+  ]
+ },
+ "anchors": {
+  "route_L": "anatomy.VEIN_L",
+  "route_R": "anatomy.VEIN_R"
+ },
+ "accuracy": {
+  "contracts": [
+   "C-01",
+   "G-2"
+  ],
+  "source": "P090013C p.92 (lead threaded through a vein below the collarbone); vein geometry simplified (left subclavian -> left brachiocephalic -> SVC)"
+ }
+}

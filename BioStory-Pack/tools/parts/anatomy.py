@@ -112,3 +112,30 @@ def region_of(p):
                   np.minimum(capsule_chain(p, SVC, 10.5), capsule_chain(p, IVC, 12.5)) + 3,
                   np.minimum.reduce([capsule_chain(p, AORTA, 13.5), capsule_chain(p, PULM, 13.0), capsule_chain(p, PULM_L, 9.5), capsule_chain(p, PULM_R, 9.5)]) + 3], -1)
     return np.argmin(d, -1)
+
+# ---------------- body (placeholder torso until the Patient is designed at G1) ----------------
+MIDLINE_X = -8.0
+def rbox(p, c, half, r):
+    q = np.abs(p - c) - (np.asarray(half, float) - r)
+    return np.linalg.norm(np.maximum(q, 0), axis=-1) + np.minimum(np.max(q, axis=-1), 0) - r
+
+def torso_outer(p):
+    chest = rbox(p, (MIDLINE_X, 40, -35), (150, 220, 95), 60)
+    shoulders = capsule_chain(p, [[MIDLINE_X - 165, 200, -45], [MIDLINE_X + 165, 200, -45]], 62)
+    neck = capsule_chain(p, [[MIDLINE_X, 200, -40], [MIDLINE_X, 330, -48]], 52)
+    return smin(smin(chest, shoulders, 45), neck, 35)
+
+CLAV_L = [[MIDLINE_X + 12, 172, 50], [60, 176, 50], [115, 182, 38], [158, 190, 5]]
+CLAV_R = [[2 * MIDLINE_X - x, y, z] for x, y, z in CLAV_L]
+def clavicles(p):
+    return np.minimum(capsule_chain(p, CLAV_L, 6.5), capsule_chain(p, CLAV_R, 6.5))
+
+def thorax_cavity(p):
+    return rbox(p, (MIDLINE_X, 25, -40), (122, 150, 72), 48)
+
+def generator_pocket(p, centre, rot_z_deg, half=(27.5, 20.0, 4.6), r=4.0):
+    c = np.cos(np.radians(-rot_z_deg)); s = np.sin(np.radians(-rot_z_deg)); q = p - np.asarray(centre)
+    q = np.stack([q[..., 0] * c - q[..., 1] * s, q[..., 0] * s + q[..., 1] * c, q[..., 2]], -1)
+    return rbox(q, (0, 3.0, 0), half, r)          # covers can + header (header sits above the can)
+
+LAYERS_MM = {'skin': 2.5, 'fat': 11.0, 'muscle': 24.0}   # depth below the skin surface (simplified, C-12)

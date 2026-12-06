@@ -1,0 +1,71 @@
+{
+ "name": "generator",
+ "units": "mm",
+ "dims_mm": {
+  "width": 51.0,
+  "body_height": 37.0,
+  "thickness": 8.0,
+  "header": [
+   24.0,
+   8.0,
+   7.0
+  ],
+  "battery": [
+   40.0,
+   17.0,
+   5.6
+  ],
+  "board": [
+   40.0,
+   11.0,
+   1.2
+  ],
+  "overall_height": 45.0
+ },
+ "placement": {
+  "centre": [
+   70.0,
+   126.0,
+   48.0
+  ],
+  "rot_deg": [
+   0,
+   0,
+   -12
+  ],
+  "note": "pocket below the LEFT collarbone, subcutaneous (C-12, P090013C p.92-93); torso part must keep skin ~8-12 mm anterior"
+ },
+ "anchors": {
+  "port": [
+   -13.0,
+   22.0,
+   0.0
+  ],
+  "port_dir_local": [
+   -1,
+   0,
+   0
+  ]
+ },
+ "clips": {
+  "open": "0..1 front shell hinges open",
+  "battery": "0..1 battery drops in",
+  "seal": "0..1 weld seam glow",
+  "accel": "0..1 accelerometer highlight",
+  "board_glow": "0..1 circuit active"
+ },
+ "accuracy": {
+  "contracts": [
+   "C-11",
+   "C-12",
+   "C-10",
+   "G-1",
+   "G-5"
+  ],
+  "source": "P090013C p.21 (45x51x8 mm, titanium, lithium silver vanadium oxide hybrid battery), p.83 (battery, circuitry, connector block, sealed titanium case), p.20 + BSC p.64 (activity sensor / accelerometer)",
+  "simplifications": [
+   "internal layout is illustrative (no source gives it)",
+   "single lead bore shown (device is dual-chamber: 2 bores)"
+  ]
+ }
+}

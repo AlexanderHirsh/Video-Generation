@@ -12,9 +12,13 @@ d = A.RV_APEX - rvc; d /= np.linalg.norm(d)
 s = np.linspace(0, 80, 8001); pts = rvc + s[:, None] * d; c = A.cavities(pts)
 target = pts[np.argmax(c > 0)]                   # first point leaving the lumen = inner wall surface
 inward = -d                                       # tip approach direction (from inside the cavity)
-# generator pocket + vein entry (left side below the collarbone, C-12); torso part must agree
-GEN = np.array([98.0, 112.0, 44.0]); ENTRY = np.array(A.VEIN_L[0]) + np.array([-8.0, -1.0, 0.0])
-ctrl = [GEN + [-14, 10, -2], GEN + [-6, 24, -12], ENTRY + [6, 0, 6], ENTRY,   # out of the header, loop up and dive into the vein
+# generator pocket + vein entry (left side below the collarbone, C-12): port position comes from the generator part's meta
+GM = json.load(open(f'{ROOT}/engine/parts/generator/meta.json'))
+GEN = np.array(GM['placement']['centre']); rz = np.radians(GM['placement']['rot_deg'][2])
+Rz = np.array([[np.cos(rz), -np.sin(rz), 0], [np.sin(rz), np.cos(rz), 0], [0, 0, 1]])
+PORT = GEN + Rz @ np.array(GM['anchors']['port']); PDIR = Rz @ np.array(GM['anchors']['port_dir_local'], float)
+ENTRY = np.array(A.VEIN_L[0]) + np.array([-8.0, -1.0, 0.0])
+ctrl = [PORT, PORT + PDIR * 10, np.array([50.0, 160.0, 40.0]), np.array([80.0, 163.0, 30.0]), np.array([104.0, 158.0, 20.0]), np.array([110.0, 154.0, 12.0]), ENTRY,  # slack loop in the pocket, then into the vein
         *[np.array(p) for p in A.VEIN_L[1:]],                                 # subclavian -> brachiocephalic -> SVC top
         np.array([-41.0, 70.0, -2.0]), np.array([-42.0, 40.0, 0.0]),            # SVC
         np.array([-40.0, 18.0, 4.0]),                                           # RA
@@ -54,7 +58,7 @@ report = {'length_mm': round(float(L), 1), 'min_clearance_mm': round(float(margi
           'fraction_outside_lumen_checked': float((lum[check] > -LEAD_R).mean())}
 os.makedirs(f'{ROOT}/engine/parts/lead', exist_ok=True)
 json.dump({'units': 'mm', 'points': np.round(path, 3).tolist(), 'arc_mm': np.round(arc, 3).tolist(), 'entry_index': i_entry,
-           'generator_header': (GEN + [-14, 10, -2]).tolist(), 'generator_centre': GEN.tolist(), 'vein_entry': ENTRY.tolist(),
+           'generator_header': PORT.tolist(), 'generator_centre': GEN.tolist(), 'vein_entry': ENTRY.tolist(),
            'RV_target': target.tolist(), 'tip_dir': d.tolist(), 'audit': report}, open(f'{ROOT}/engine/parts/lead/route.json', 'w'))
 json.dump({'RV_target': target.tolist()}, open(f'{ROOT}/engine/parts/heart/anchors_in.json', 'w'))
 print(json.dumps(report))
