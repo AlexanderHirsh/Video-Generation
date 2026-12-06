@@ -1,0 +1,309 @@
+# beats.yaml: pacemaker (Stage 1). Contract: MASTER-PROMPT section 3.
+# Word indices refer to words.json. Times in comments are informational (derived from words.json; data is the indices).
+# claims -> claims.md (C#); contracts -> rules/ACCURACY-CONTRACTS.md (C-## / G-#).
+
+# B01 0.06-10.30s | problem 0.06-3.21s | solution 3.71-10.30s
+- id: B01
+  kind: hook
+  words:
+  - 0
+  - 29
+  idea: A slow, skipping heartbeat; a tiny electrical pulse can make heart muscle contract, so why not a battery?
+  problem:
+    fig: Patient (whole person) with chest view; heart beating slowly with a visible skipped beat
+    anim: heart.skipping (irregular, slow) from frame 0; visible gap on "skipping"
+    words:
+    - 0
+    - 8
+  solution:
+    fig: Heart muscle close-up; small local pulse glow at the wall; battery appears on "battery"
+    anim: pulse glow at one site -> single contraction wave (on "contract"); battery fades in (w29 "battery")
+    words:
+    - 9
+    - 29
+  claims:
+  - C1
+  - C2
+  - C3
+  contracts:
+  - C-04
+  - C-05
+  - C-13
+  - G-2
+
+# B02 10.91-20.11s | problem 10.91-13.04s | solution 13.40-20.11s
+- id: B02
+  kind: problem
+  words:
+  - 30
+  - 60
+  idea: A battery cannot time beats; a circuit releases short pulses down a flexible lead through a vein to the heart.
+  problem:
+    fig: Battery alone next to heart; nothing tells it when
+    anim: battery idle, heart still skipping; no pulses
+    words:
+    - 30
+    - 37
+  solution:
+    fig: Circuit board emitting timed pulses; lead threaded via vein (collarbone) -> SVC -> RA -> tricuspid -> RV
+    anim: circuit ticks out short pulses (w43-46); lead advances along vein.route (w50-60)
+    words:
+    - 38
+    - 60
+  claims:
+  - C4
+  - C5
+  contracts:
+  - C-01
+  - C-04
+  - C-13
+  - G-1
+
+# B03 20.83-30.47s | problem 20.83-23.09s | solution 23.55-30.47s
+- id: B03
+  kind: problem
+  words:
+  - 61
+  - 88
+  idea: Bare metal leaks current; insulate the wire, leaving small exposed electrodes at the end.
+  problem:
+    fig: Bare conductor inside the vein lumen, not touching the wall
+    anim: current leak droplets/glow leave the bare conductor into blood along its length (w61-69)
+    words:
+    - 61
+    - 69
+  solution:
+    fig: Insulation sleeve slides over the conductor; tip + ring electrodes stay exposed
+    anim: sleeve slides on (w73-76); leak stops; tip and ring highlighted on "electrodes" (w88)
+    words:
+    - 70
+    - 88
+  claims:
+  - C6
+  - C7
+  contracts:
+  - C-02
+  - C-03
+  - G-5
+
+# B04 30.98-38.24s | problem 30.98-34.79s | solution 35.22-38.24s
+- id: B04
+  kind: problem
+  words:
+  - 89
+  - 113
+  idea: The pulse reaches the muscle, but the heart moves every beat; a tiny screw anchors the tip.
+  problem:
+    fig: Lead tip against the RV inner wall; heart contracting
+    anim: pulse arrives at tip (w89-94); tip slips off the wall as the heart beats (w95-101)
+    words:
+    - 89
+    - 101
+  solution:
+    fig: Helix at the tip, macro view
+    anim: helix extends and screws in (w107-108 "tiny screw"); tip holds through the next beats (w110-113)
+    words:
+    - 102
+    - 113
+  claims:
+  - C8
+  - C9
+  contracts:
+  - C-02
+  - C-06
+
+# B05 38.75-39.95s | solution 38.75-39.95s
+- id: B05
+  kind: payoff
+  words:
+  - 114
+  - 116
+  idea: The muscle contracts.
+  solution:
+    fig: RV wall around the tip; optional ECG strip
+    anim: pulse glow at tip -> contraction wave spreads across the ventricle; ECG pacing spike + wide complex
+    words:
+    - 114
+    - 116
+  claims:
+  - C10
+  contracts:
+  - C-04
+  - C-05
+
+# B06 40.43-46.71s | problem 40.43-46.71s
+- id: B06
+  kind: problem
+  words:
+  - 117
+  - 140
+  idea: If the heart beats on its own just before the next pulse, the pulse is unneeded.
+  problem:
+    fig: Heart + circuit; natural beat and device pulse almost together
+    anim: natural beat wave (w120-125 "beats on its own") then device pulse right after (w128-130); mark the pulse as unneeded (w131-140)
+    words:
+    - 117
+    - 140
+  claims:
+  - C11
+  contracts:
+  - C-05
+  - C-04
+
+# B07 47.24-52.64s | solution 47.24-52.64s
+- id: B07
+  kind: solution
+  words:
+  - 141
+  - 157
+  idea: Add a sensing circuit; the same wire carries the heart's signals back.
+  solution:
+    fig: Lead + generator; sensing block lights in the circuit
+    anim: sensing block appears (w145-146); heart signal travels tip -> generator, opposite direction to pacing (w147-157)
+    words:
+    - 141
+    - 157
+  claims:
+  - C12
+  contracts:
+  - C-07
+
+# B08 53.23-60.54s | solution 53.23-60.54s
+- id: B08
+  kind: solution
+  words:
+  - 158
+  - 178
+  idea: Each beat restarts a timer; a natural beat resets it; if it runs out, one pulse.
+  solution:
+    fig: Timer ring next to the heart/circuit
+    anim: beat -> ring restarts (w158-162); natural beat -> ring resets (w163-168); ring empties -> exactly one pulse, ring restarts (w169-178)
+    words:
+    - 158
+    - 178
+  claims:
+  - C13
+  contracts:
+  - C-08
+  - C-04
+  - C-05
+
+# B09 61.02-69.63s | problem 61.02-62.99s | solution 63.47-69.63s
+- id: B09
+  kind: problem
+  words:
+  - 179
+  - 203
+  idea: The device's own pulse could fool the sensor; sensing briefly stops during and just after each pulse.
+  problem:
+    fig: Pulse artifact echoing back up the lead into the sensing block
+    anim: pulse -> echo travels back -> sensing block falsely triggers / ring wrongly resets (w179-186)
+    words:
+    - 179
+    - 186
+  solution:
+    fig: Sensing gate on the sensing block
+    anim: gate closes at the pulse, stays closed briefly, reopens (w194-203 "during and just after... switches back on")
+    words:
+    - 187
+    - 203
+  claims:
+  - C14
+  contracts:
+  - C-09
+  - C-08
+
+# B10 70.26-79.91s | problem 70.26-73.42s | solution 73.92-79.91s
+- id: B10
+  kind: problem
+  words:
+  - 204
+  - 234
+  idea: Climbing stairs, the wait is too long; a motion sensor shortens the gap between pulses.
+  problem:
+    fig: Patient climbing stairs; heart rate stays low; long timer ring
+    anim: patient climbs (w206-208); ring stays long (w209-215)
+    words:
+    - 204
+    - 215
+  solution:
+    fig: Accelerometer chip in the generator; shorter ring
+    anim: chip detects motion (w219-224); ring interval shortens; paced rate rises (w225-234)
+    words:
+    - 216
+    - 234
+  claims:
+  - C15
+  - C16
+  contracts:
+  - C-10
+  - C-08
+
+# B11 80.48-92.75s | problem 80.48-84.47s | solution 84.91-92.75s
+- id: B11
+  kind: problem
+  words:
+  - 235
+  - 267
+  idea: Body fluids damage electronics; seal circuit + long-lasting lithium battery in a titanium case, small enough to sit under the skin.
+  problem:
+    fig: Exposed circuit board with fluid droplets
+    anim: droplets reach the board; short/corrosion cue (w239-244)
+    words:
+    - 235
+    - 244
+  solution:
+    fig: Titanium can closes around circuit + lithium battery; then implant view under the skin below the collarbone, lead into the vein
+    anim: battery drops in (w250-255), titanium can seals (w256-259); device moves into a shallow pocket under simplified skin layers (w260-267)
+    words:
+    - 245
+    - 267
+  claims:
+  - C17
+  - C18
+  - C19
+  contracts:
+  - C-11
+  - C-12
+  - G-1
+  - C-14
+
+# B12 93.35-98.95s | solution 93.35-98.95s
+- id: B12
+  kind: recap
+  words:
+  - 268
+  - 284
+  idea: The system listens, waits, and pulses when the next beat does not arrive in time.
+  solution:
+    fig: 'Real device in place + loop: listen -> wait (ring) -> pulse'
+    anim: '"listens" = sensing glow (w268-271); "Waits." = ring running (w272); "sends a pulse" = ring empties -> pulse -> contraction (w273-284)'
+    words:
+    - 268
+    - 284
+  claims:
+  - C20
+  contracts:
+  - C-07
+  - C-08
+  - C-04
+  - C-05
+
+# B13 99.51-102.10s | solution 99.51-102.10s
+- id: B13
+  kind: end
+  words:
+  - 285
+  - 289
+  idea: Congratulations, you've built a pacemaker.
+  solution:
+    fig: Finished device + Patient, calm hold
+    anim: steady paced beats; slow push; hold to end (voice + 1.0 s)
+    words:
+    - 285
+    - 289
+  claims:
+  - C21
+  contracts:
+  - C-12
+  - G-2

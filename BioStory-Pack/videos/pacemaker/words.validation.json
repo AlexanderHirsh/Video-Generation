@@ -1,0 +1,460 @@
+{
+ "summary": {
+  "words": 290,
+  "pauses": 37,
+  "max_drift_s": 0.23,
+  "mean_drift_s": 0.042,
+  "pauses_over_0.25s_drift": [],
+  "pauses_at_sentence_end": 29,
+  "sentence_ends": 29,
+  "sentence_ends_without_pause": [],
+  "two_pauses_on_one_boundary": false,
+  "monotonic": true
+ },
+ "pauses": [
+  {
+   "pause": [
+    3.21,
+    3.71
+   ],
+   "after_word": 8,
+   "w_end": "beats.",
+   "w_next": "A",
+   "drift_end": 0.0,
+   "drift_start": 0.0,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    6.75,
+    7.1
+   ],
+   "after_word": 17,
+   "w_end": "contract.",
+   "w_next": "So",
+   "drift_end": 0.09,
+   "drift_start": 0.1,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    8.93,
+    9.27
+   ],
+   "after_word": 23,
+   "w_end": "fails,",
+   "w_next": "why",
+   "drift_end": 0.0,
+   "drift_start": 0.05,
+   "sentence_end": false
+  },
+  {
+   "pause": [
+    10.3,
+    10.91
+   ],
+   "after_word": 29,
+   "w_end": "battery?",
+   "w_next": "But",
+   "drift_end": 0.07,
+   "drift_start": 0.06,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    13.04,
+    13.4
+   ],
+   "after_word": 37,
+   "w_end": "beat.",
+   "w_next": "So",
+   "drift_end": 0.02,
+   "drift_start": 0.14,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    16.28,
+    16.62
+   ],
+   "after_word": 46,
+   "w_end": "pulses,",
+   "w_next": "and",
+   "drift_end": 0.04,
+   "drift_start": 0.02,
+   "sentence_end": false
+  },
+  {
+   "pause": [
+    20.11,
+    20.83
+   ],
+   "after_word": 60,
+   "w_end": "heart.",
+   "w_next": "But",
+   "drift_end": 0.06,
+   "drift_start": 0.11,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    23.09,
+    23.55
+   ],
+   "after_word": 69,
+   "w_end": "way.",
+   "w_next": "So",
+   "drift_end": 0.02,
+   "drift_start": 0.0,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    25.44,
+    25.76
+   ],
+   "after_word": 76,
+   "w_end": "insulation,",
+   "w_next": "leaving",
+   "drift_end": 0.03,
+   "drift_start": 0.02,
+   "sentence_end": false
+  },
+  {
+   "pause": [
+    28.56,
+    29.08
+   ],
+   "after_word": 84,
+   "w_end": "end.",
+   "w_next": "These",
+   "drift_end": 0.06,
+   "drift_start": 0.03,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    30.47,
+    30.98
+   ],
+   "after_word": 88,
+   "w_end": "electrodes.",
+   "w_next": "Now",
+   "drift_end": 0.03,
+   "drift_start": 0.03,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    32.61,
+    33.15
+   ],
+   "after_word": 94,
+   "w_end": "muscle.",
+   "w_next": "But",
+   "drift_end": 0.01,
+   "drift_start": 0.05,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    34.79,
+    35.22
+   ],
+   "after_word": 101,
+   "w_end": "beat.",
+   "w_next": "So",
+   "drift_end": 0.16,
+   "drift_start": 0.02,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    38.24,
+    38.75
+   ],
+   "after_word": 113,
+   "w_end": "place.",
+   "w_next": "The",
+   "drift_end": 0.02,
+   "drift_start": 0.05,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    39.95,
+    40.43
+   ],
+   "after_word": 116,
+   "w_end": "contracts.",
+   "w_next": "But",
+   "drift_end": 0.01,
+   "drift_start": 0.06,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    43.64,
+    44.2
+   ],
+   "after_word": 130,
+   "w_end": "pulse?",
+   "w_next": "Your",
+   "drift_end": 0.01,
+   "drift_start": 0.01,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    46.71,
+    47.24
+   ],
+   "after_word": 140,
+   "w_end": "need.",
+   "w_next": "So",
+   "drift_end": 0.02,
+   "drift_start": 0.01,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    48.82,
+    49.38
+   ],
+   "after_word": 146,
+   "w_end": "circuit.",
+   "w_next": "The",
+   "drift_end": 0.23,
+   "drift_start": 0.02,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    52.64,
+    53.23
+   ],
+   "after_word": 157,
+   "w_end": "it.",
+   "w_next": "Each",
+   "drift_end": 0.07,
+   "drift_start": 0.01,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    54.75,
+    55.2
+   ],
+   "after_word": 162,
+   "w_end": "timer.",
+   "w_next": "If",
+   "drift_end": 0.07,
+   "drift_start": 0.02,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    57.43,
+    57.9
+   ],
+   "after_word": 168,
+   "w_end": "resets.",
+   "w_next": "If",
+   "drift_end": 0.02,
+   "drift_start": 0.03,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    59.03,
+    59.29
+   ],
+   "after_word": 173,
+   "w_end": "out,",
+   "w_next": "the",
+   "drift_end": 0.2,
+   "drift_start": 0.06,
+   "sentence_end": false
+  },
+  {
+   "pause": [
+    60.54,
+    61.02
+   ],
+   "after_word": 178,
+   "w_end": "pulse.",
+   "w_next": "But",
+   "drift_end": 0.01,
+   "drift_start": 0.06,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    62.99,
+    63.47
+   ],
+   "after_word": 186,
+   "w_end": "sensor.",
+   "w_next": "So",
+   "drift_end": 0.07,
+   "drift_start": 0.01,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    68.12,
+    68.48
+   ],
+   "after_word": 199,
+   "w_end": "pulse,",
+   "w_next": "then",
+   "drift_end": 0.04,
+   "drift_start": 0.04,
+   "sentence_end": false
+  },
+  {
+   "pause": [
+    69.63,
+    70.26
+   ],
+   "after_word": 203,
+   "w_end": "on.",
+   "w_next": "But",
+   "drift_end": 0.03,
+   "drift_start": 0.06,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    73.42,
+    73.92
+   ],
+   "after_word": 215,
+   "w_end": "long.",
+   "w_next": "So",
+   "drift_end": 0.01,
+   "drift_start": 0.01,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    76.77,
+    77.05
+   ],
+   "after_word": 224,
+   "w_end": "activity",
+   "w_next": "and",
+   "drift_end": 0.02,
+   "drift_start": 0.05,
+   "sentence_end": false
+  },
+  {
+   "pause": [
+    79.91,
+    80.48
+   ],
+   "after_word": 234,
+   "w_end": "pulses.",
+   "w_next": "There's",
+   "drift_end": 0.03,
+   "drift_start": 0.02,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    81.78,
+    82.34
+   ],
+   "after_word": 238,
+   "w_end": "problem.",
+   "w_next": "Body",
+   "drift_end": 0.03,
+   "drift_start": 0.04,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    84.47,
+    84.91
+   ],
+   "after_word": 244,
+   "w_end": "electronics.",
+   "w_next": "So",
+   "drift_end": 0.01,
+   "drift_start": 0.01,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    90.23,
+    90.5
+   ],
+   "after_word": 259,
+   "w_end": "case,",
+   "w_next": "all",
+   "drift_end": 0.0,
+   "drift_start": 0.14,
+   "sentence_end": false
+  },
+  {
+   "pause": [
+    92.75,
+    93.35
+   ],
+   "after_word": 267,
+   "w_end": "skin.",
+   "w_next": "Now",
+   "drift_end": 0.04,
+   "drift_start": 0.02,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    94.68,
+    95.13
+   ],
+   "after_word": 271,
+   "w_end": "listens.",
+   "w_next": "Waits.",
+   "drift_end": 0.04,
+   "drift_start": 0.02,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    95.65,
+    96.06
+   ],
+   "after_word": 272,
+   "w_end": "Waits.",
+   "w_next": "And",
+   "drift_end": 0.0,
+   "drift_start": 0.07,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    98.95,
+    99.51
+   ],
+   "after_word": 284,
+   "w_end": "time.",
+   "w_next": "Congratulations,",
+   "drift_end": 0.02,
+   "drift_start": 0.02,
+   "sentence_end": true
+  },
+  {
+   "pause": [
+    100.59,
+    100.9
+   ],
+   "after_word": 285,
+   "w_end": "Congratulations,",
+   "w_next": "you've",
+   "drift_end": 0.03,
+   "drift_start": 0.05,
+   "sentence_end": false
+  }
+ ]
+}

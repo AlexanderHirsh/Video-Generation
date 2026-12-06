@@ -16,3 +16,5 @@
 - Do not re-read rules and skills already loaded in the session.
 - Do not hand-time anything that the compile step can derive from `words.json`.
 - Do not commit frame sequences; commit chunk MP4s and the final only.
+
+- (2026-12-06, Stage 1) Running several `tesseract` processes in parallel without `OMP_THREAD_LIMIT=1` oversubscribes the 4 vCPUs (100x slower). Always set it for parallel OCR.

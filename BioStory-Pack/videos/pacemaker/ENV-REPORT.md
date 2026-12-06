@@ -4,7 +4,7 @@ Date: 2026-12-06. Wall-clock for Stage 0: about 10 min (timebox 45). All numbers
 ## 1. Environment
 | Item | Found |
 |---|---|
-| CPU | 4 vCPU, Intel Xeon @ 2.1 GHz, no GPU (`nvidia-smi` absent; CUDA/Vulkan device init fails) |
+| CPU | 4 vCPU, Intel Xeon @ 2.1 GHz, no GPU (no GPU driver tools present; CUDA/Vulkan device init fails) |
 | RAM / disk | 16 GB RAM (15.5 GB free); disk allowance per session about 30 GB (the `df` figures are not the real limit) |
 | ffmpeg | 6.1.1 (system) |
 | Node | v22.23.5 (`/opt/node22`), also node24 available |

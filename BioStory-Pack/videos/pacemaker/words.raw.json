@@ -1,0 +1,1742 @@
+[
+{
+"i": 0,
+"word": "Suppose",
+"start": 0.0,
+"end": 0.47
+},
+{
+"i": 1,
+"word": "your",
+"start": 0.47,
+"end": 0.65
+},
+{
+"i": 2,
+"word": "heartbeat",
+"start": 0.65,
+"end": 1.14
+},
+{
+"i": 3,
+"word": "is",
+"start": 1.14,
+"end": 1.25
+},
+{
+"i": 4,
+"word": "slow",
+"start": 1.25,
+"end": 1.92
+},
+{
+"i": 5,
+"word": "and",
+"start": 1.92,
+"end": 2.1
+},
+{
+"i": 6,
+"word": "keeps",
+"start": 2.1,
+"end": 2.38
+},
+{
+"i": 7,
+"word": "skipping",
+"start": 2.38,
+"end": 2.79
+},
+{
+"i": 8,
+"word": "beats.",
+"start": 2.79,
+"end": 3.21
+},
+{
+"i": 9,
+"word": "A",
+"start": 3.71,
+"end": 3.77
+},
+{
+"i": 10,
+"word": "tiny",
+"start": 3.77,
+"end": 4.22
+},
+{
+"i": 11,
+"word": "electrical",
+"start": 4.22,
+"end": 4.77
+},
+{
+"i": 12,
+"word": "pulse",
+"start": 4.77,
+"end": 5.2
+},
+{
+"i": 13,
+"word": "can",
+"start": 5.2,
+"end": 5.38
+},
+{
+"i": 14,
+"word": "make",
+"start": 5.38,
+"end": 5.58
+},
+{
+"i": 15,
+"word": "heart",
+"start": 5.58,
+"end": 5.84
+},
+{
+"i": 16,
+"word": "muscle",
+"start": 5.84,
+"end": 6.13
+},
+{
+"i": 17,
+"word": "contract.",
+"start": 6.13,
+"end": 6.84
+},
+{
+"i": 18,
+"word": "So",
+"start": 7.2,
+"end": 7.44
+},
+{
+"i": 19,
+"word": "if",
+"start": 7.44,
+"end": 7.51
+},
+{
+"i": 20,
+"word": "the",
+"start": 7.51,
+"end": 7.62
+},
+{
+"i": 21,
+"word": "heart's",
+"start": 7.62,
+"end": 7.98
+},
+{
+"i": 22,
+"word": "timing",
+"start": 7.98,
+"end": 8.42
+},
+{
+"i": 23,
+"word": "fails,",
+"start": 8.42,
+"end": 8.93
+},
+{
+"i": 24,
+"word": "why",
+"start": 9.22,
+"end": 9.41
+},
+{
+"i": 25,
+"word": "not",
+"start": 9.41,
+"end": 9.55
+},
+{
+"i": 26,
+"word": "give",
+"start": 9.55,
+"end": 9.73
+},
+{
+"i": 27,
+"word": "it",
+"start": 9.73,
+"end": 9.79
+},
+{
+"i": 28,
+"word": "a",
+"start": 9.79,
+"end": 9.84
+},
+{
+"i": 29,
+"word": "battery?",
+"start": 9.84,
+"end": 10.37
+},
+{
+"i": 30,
+"word": "But",
+"start": 10.85,
+"end": 11.01
+},
+{
+"i": 31,
+"word": "the",
+"start": 11.01,
+"end": 11.08
+},
+{
+"i": 32,
+"word": "battery",
+"start": 11.08,
+"end": 11.54
+},
+{
+"i": 33,
+"word": "can't",
+"start": 11.54,
+"end": 11.94
+},
+{
+"i": 34,
+"word": "time",
+"start": 11.94,
+"end": 12.29
+},
+{
+"i": 35,
+"word": "the",
+"start": 12.29,
+"end": 12.37
+},
+{
+"i": 36,
+"word": "next",
+"start": 12.37,
+"end": 12.85
+},
+{
+"i": 37,
+"word": "beat.",
+"start": 12.85,
+"end": 13.06
+},
+{
+"i": 38,
+"word": "So",
+"start": 13.54,
+"end": 13.7
+},
+{
+"i": 39,
+"word": "you",
+"start": 13.7,
+"end": 13.93
+},
+{
+"i": 40,
+"word": "add",
+"start": 13.93,
+"end": 14.15
+},
+{
+"i": 41,
+"word": "a",
+"start": 14.15,
+"end": 14.2
+},
+{
+"i": 42,
+"word": "circuit",
+"start": 14.2,
+"end": 14.72
+},
+{
+"i": 43,
+"word": "that",
+"start": 14.72,
+"end": 14.85
+},
+{
+"i": 44,
+"word": "releases",
+"start": 14.85,
+"end": 15.31
+},
+{
+"i": 45,
+"word": "short",
+"start": 15.31,
+"end": 15.69
+},
+{
+"i": 46,
+"word": "pulses,",
+"start": 15.69,
+"end": 16.32
+},
+{
+"i": 47,
+"word": "and",
+"start": 16.6,
+"end": 16.75
+},
+{
+"i": 48,
+"word": "send",
+"start": 16.75,
+"end": 17.07
+},
+{
+"i": 49,
+"word": "them",
+"start": 17.07,
+"end": 17.23
+},
+{
+"i": 50,
+"word": "down",
+"start": 17.23,
+"end": 17.43
+},
+{
+"i": 51,
+"word": "a",
+"start": 17.43,
+"end": 17.49
+},
+{
+"i": 52,
+"word": "flexible",
+"start": 17.49,
+"end": 18.08
+},
+{
+"i": 53,
+"word": "wire",
+"start": 18.08,
+"end": 18.61
+},
+{
+"i": 54,
+"word": "threaded",
+"start": 18.61,
+"end": 19.05
+},
+{
+"i": 55,
+"word": "through",
+"start": 19.05,
+"end": 19.25
+},
+{
+"i": 56,
+"word": "a",
+"start": 19.25,
+"end": 19.32
+},
+{
+"i": 57,
+"word": "vein",
+"start": 19.32,
+"end": 19.62
+},
+{
+"i": 58,
+"word": "to",
+"start": 19.62,
+"end": 19.73
+},
+{
+"i": 59,
+"word": "the",
+"start": 19.73,
+"end": 19.83
+},
+{
+"i": 60,
+"word": "heart.",
+"start": 19.83,
+"end": 20.17
+},
+{
+"i": 61,
+"word": "But",
+"start": 20.72,
+"end": 20.92
+},
+{
+"i": 62,
+"word": "bare",
+"start": 20.92,
+"end": 21.26
+},
+{
+"i": 63,
+"word": "metal",
+"start": 21.26,
+"end": 21.64
+},
+{
+"i": 64,
+"word": "would",
+"start": 21.64,
+"end": 21.8
+},
+{
+"i": 65,
+"word": "leak",
+"start": 21.8,
+"end": 22.02
+},
+{
+"i": 66,
+"word": "current",
+"start": 22.02,
+"end": 22.4
+},
+{
+"i": 67,
+"word": "along",
+"start": 22.4,
+"end": 22.67
+},
+{
+"i": 68,
+"word": "the",
+"start": 22.67,
+"end": 22.73
+},
+{
+"i": 69,
+"word": "way.",
+"start": 22.73,
+"end": 23.07
+},
+{
+"i": 70,
+"word": "So",
+"start": 23.55,
+"end": 23.69
+},
+{
+"i": 71,
+"word": "you",
+"start": 23.69,
+"end": 23.85
+},
+{
+"i": 72,
+"word": "cover",
+"start": 23.85,
+"end": 24.18
+},
+{
+"i": 73,
+"word": "the",
+"start": 24.18,
+"end": 24.26
+},
+{
+"i": 74,
+"word": "wire",
+"start": 24.26,
+"end": 24.62
+},
+{
+"i": 75,
+"word": "in",
+"start": 24.62,
+"end": 24.69
+},
+{
+"i": 76,
+"word": "insulation,",
+"start": 24.69,
+"end": 25.47
+},
+{
+"i": 77,
+"word": "leaving",
+"start": 25.74,
+"end": 26.03
+},
+{
+"i": 78,
+"word": "small",
+"start": 26.03,
+"end": 26.54
+},
+{
+"i": 79,
+"word": "metal",
+"start": 26.54,
+"end": 26.83
+},
+{
+"i": 80,
+"word": "contacts",
+"start": 26.83,
+"end": 27.54
+},
+{
+"i": 81,
+"word": "exposed",
+"start": 27.54,
+"end": 28.02
+},
+{
+"i": 82,
+"word": "at",
+"start": 28.02,
+"end": 28.13
+},
+{
+"i": 83,
+"word": "the",
+"start": 28.13,
+"end": 28.28
+},
+{
+"i": 84,
+"word": "end.",
+"start": 28.28,
+"end": 28.62
+},
+{
+"i": 85,
+"word": "These",
+"start": 29.05,
+"end": 29.49
+},
+{
+"i": 86,
+"word": "are",
+"start": 29.49,
+"end": 29.63
+},
+{
+"i": 87,
+"word": "your",
+"start": 29.63,
+"end": 29.82
+},
+{
+"i": 88,
+"word": "electrodes.",
+"start": 29.82,
+"end": 30.5
+},
+{
+"i": 89,
+"word": "Now",
+"start": 30.95,
+"end": 31.31
+},
+{
+"i": 90,
+"word": "the",
+"start": 31.31,
+"end": 31.42
+},
+{
+"i": 91,
+"word": "pulse",
+"start": 31.42,
+"end": 31.74
+},
+{
+"i": 92,
+"word": "reaches",
+"start": 31.74,
+"end": 32.14
+},
+{
+"i": 93,
+"word": "the",
+"start": 32.14,
+"end": 32.21
+},
+{
+"i": 94,
+"word": "muscle.",
+"start": 32.21,
+"end": 32.62
+},
+{
+"i": 95,
+"word": "But",
+"start": 33.1,
+"end": 33.24
+},
+{
+"i": 96,
+"word": "the",
+"start": 33.24,
+"end": 33.34
+},
+{
+"i": 97,
+"word": "heart",
+"start": 33.34,
+"end": 33.64
+},
+{
+"i": 98,
+"word": "moves",
+"start": 33.64,
+"end": 33.95
+},
+{
+"i": 99,
+"word": "with",
+"start": 33.95,
+"end": 34.13
+},
+{
+"i": 100,
+"word": "every",
+"start": 34.13,
+"end": 34.48
+},
+{
+"i": 101,
+"word": "beat.",
+"start": 34.48,
+"end": 34.95
+},
+{
+"i": 102,
+"word": "So",
+"start": 35.2,
+"end": 35.37
+},
+{
+"i": 103,
+"word": "the",
+"start": 35.37,
+"end": 35.48
+},
+{
+"i": 104,
+"word": "tip",
+"start": 35.48,
+"end": 35.76
+},
+{
+"i": 105,
+"word": "gets",
+"start": 35.76,
+"end": 35.99
+},
+{
+"i": 106,
+"word": "a",
+"start": 35.99,
+"end": 36.06
+},
+{
+"i": 107,
+"word": "tiny",
+"start": 36.06,
+"end": 36.53
+},
+{
+"i": 108,
+"word": "screw",
+"start": 36.53,
+"end": 36.98
+},
+{
+"i": 109,
+"word": "that",
+"start": 36.98,
+"end": 37.16
+},
+{
+"i": 110,
+"word": "anchors",
+"start": 37.16,
+"end": 37.57
+},
+{
+"i": 111,
+"word": "it",
+"start": 37.57,
+"end": 37.65
+},
+{
+"i": 112,
+"word": "in",
+"start": 37.65,
+"end": 37.79
+},
+{
+"i": 113,
+"word": "place.",
+"start": 37.79,
+"end": 38.26
+},
+{
+"i": 114,
+"word": "The",
+"start": 38.7,
+"end": 38.8
+},
+{
+"i": 115,
+"word": "muscle",
+"start": 38.8,
+"end": 39.21
+},
+{
+"i": 116,
+"word": "contracts.",
+"start": 39.21,
+"end": 39.96
+},
+{
+"i": 117,
+"word": "But",
+"start": 40.37,
+"end": 40.52
+},
+{
+"i": 118,
+"word": "what",
+"start": 40.52,
+"end": 40.72
+},
+{
+"i": 119,
+"word": "if",
+"start": 40.72,
+"end": 40.82
+},
+{
+"i": 120,
+"word": "the",
+"start": 40.82,
+"end": 40.92
+},
+{
+"i": 121,
+"word": "heart",
+"start": 40.92,
+"end": 41.21
+},
+{
+"i": 122,
+"word": "beats",
+"start": 41.21,
+"end": 41.52
+},
+{
+"i": 123,
+"word": "on",
+"start": 41.52,
+"end": 41.64
+},
+{
+"i": 124,
+"word": "its",
+"start": 41.64,
+"end": 41.78
+},
+{
+"i": 125,
+"word": "own",
+"start": 41.78,
+"end": 42.22
+},
+{
+"i": 126,
+"word": "just",
+"start": 42.22,
+"end": 42.5
+},
+{
+"i": 127,
+"word": "before",
+"start": 42.5,
+"end": 42.84
+},
+{
+"i": 128,
+"word": "your",
+"start": 42.84,
+"end": 42.94
+},
+{
+"i": 129,
+"word": "next",
+"start": 42.94,
+"end": 43.17
+},
+{
+"i": 130,
+"word": "pulse?",
+"start": 43.17,
+"end": 43.65
+},
+{
+"i": 131,
+"word": "Your",
+"start": 44.19,
+"end": 44.31
+},
+{
+"i": 132,
+"word": "circuit",
+"start": 44.31,
+"end": 44.77
+},
+{
+"i": 133,
+"word": "would",
+"start": 44.77,
+"end": 44.93
+},
+{
+"i": 134,
+"word": "be",
+"start": 44.93,
+"end": 45.03
+},
+{
+"i": 135,
+"word": "sending",
+"start": 45.03,
+"end": 45.41
+},
+{
+"i": 136,
+"word": "a",
+"start": 45.41,
+"end": 45.45
+},
+{
+"i": 137,
+"word": "signal",
+"start": 45.45,
+"end": 45.92
+},
+{
+"i": 138,
+"word": "it",
+"start": 45.92,
+"end": 46.01
+},
+{
+"i": 139,
+"word": "doesn't",
+"start": 46.01,
+"end": 46.32
+},
+{
+"i": 140,
+"word": "need.",
+"start": 46.32,
+"end": 46.73
+},
+{
+"i": 141,
+"word": "So",
+"start": 47.23,
+"end": 47.39
+},
+{
+"i": 142,
+"word": "you",
+"start": 47.39,
+"end": 47.61
+},
+{
+"i": 143,
+"word": "add",
+"start": 47.61,
+"end": 47.84
+},
+{
+"i": 144,
+"word": "a",
+"start": 47.84,
+"end": 47.89
+},
+{
+"i": 145,
+"word": "sensing",
+"start": 47.89,
+"end": 48.43
+},
+{
+"i": 146,
+"word": "circuit.",
+"start": 48.43,
+"end": 49.05
+},
+{
+"i": 147,
+"word": "The",
+"start": 49.36,
+"end": 49.45
+},
+{
+"i": 148,
+"word": "same",
+"start": 49.45,
+"end": 49.92
+},
+{
+"i": 149,
+"word": "wire",
+"start": 49.92,
+"end": 50.24
+},
+{
+"i": 150,
+"word": "carries",
+"start": 50.24,
+"end": 50.62
+},
+{
+"i": 151,
+"word": "the",
+"start": 50.62,
+"end": 50.72
+},
+{
+"i": 152,
+"word": "heart's",
+"start": 50.72,
+"end": 51.05
+},
+{
+"i": 153,
+"word": "electrical",
+"start": 51.05,
+"end": 51.59
+},
+{
+"i": 154,
+"word": "signals",
+"start": 51.59,
+"end": 52.07
+},
+{
+"i": 155,
+"word": "back",
+"start": 52.07,
+"end": 52.36
+},
+{
+"i": 156,
+"word": "to",
+"start": 52.36,
+"end": 52.58
+},
+{
+"i": 157,
+"word": "it.",
+"start": 52.58,
+"end": 52.71
+},
+{
+"i": 158,
+"word": "Each",
+"start": 53.22,
+"end": 53.51
+},
+{
+"i": 159,
+"word": "beat",
+"start": 53.51,
+"end": 53.79
+},
+{
+"i": 160,
+"word": "restarts",
+"start": 53.79,
+"end": 54.25
+},
+{
+"i": 161,
+"word": "a",
+"start": 54.25,
+"end": 54.3
+},
+{
+"i": 162,
+"word": "timer.",
+"start": 54.3,
+"end": 54.82
+},
+{
+"i": 163,
+"word": "If",
+"start": 55.18,
+"end": 55.31
+},
+{
+"i": 164,
+"word": "another",
+"start": 55.31,
+"end": 55.67
+},
+{
+"i": 165,
+"word": "beat",
+"start": 55.67,
+"end": 55.88
+},
+{
+"i": 166,
+"word": "arrives,",
+"start": 55.88,
+"end": 56.4
+},
+{
+"i": 167,
+"word": "it",
+"start": 56.6,
+"end": 56.76
+},
+{
+"i": 168,
+"word": "resets.",
+"start": 56.76,
+"end": 57.45
+},
+{
+"i": 169,
+"word": "If",
+"start": 57.87,
+"end": 58.0
+},
+{
+"i": 170,
+"word": "the",
+"start": 58.0,
+"end": 58.1
+},
+{
+"i": 171,
+"word": "timer",
+"start": 58.1,
+"end": 58.46
+},
+{
+"i": 172,
+"word": "runs",
+"start": 58.46,
+"end": 58.77
+},
+{
+"i": 173,
+"word": "out,",
+"start": 58.77,
+"end": 59.23
+},
+{
+"i": 174,
+"word": "the",
+"start": 59.23,
+"end": 59.36
+},
+{
+"i": 175,
+"word": "circuit",
+"start": 59.36,
+"end": 59.75
+},
+{
+"i": 176,
+"word": "sends",
+"start": 59.75,
+"end": 60.02
+},
+{
+"i": 177,
+"word": "a",
+"start": 60.02,
+"end": 60.06
+},
+{
+"i": 178,
+"word": "pulse.",
+"start": 60.06,
+"end": 60.53
+},
+{
+"i": 179,
+"word": "But",
+"start": 60.96,
+"end": 61.1
+},
+{
+"i": 180,
+"word": "its",
+"start": 61.1,
+"end": 61.26
+},
+{
+"i": 181,
+"word": "own",
+"start": 61.26,
+"end": 61.61
+},
+{
+"i": 182,
+"word": "pulse",
+"start": 61.61,
+"end": 61.92
+},
+{
+"i": 183,
+"word": "could",
+"start": 61.92,
+"end": 62.09
+},
+{
+"i": 184,
+"word": "fool",
+"start": 62.09,
+"end": 62.4
+},
+{
+"i": 185,
+"word": "the",
+"start": 62.4,
+"end": 62.48
+},
+{
+"i": 186,
+"word": "sensor.",
+"start": 62.48,
+"end": 63.06
+},
+{
+"i": 187,
+"word": "So",
+"start": 63.48,
+"end": 63.64
+},
+{
+"i": 188,
+"word": "the",
+"start": 63.64,
+"end": 63.74
+},
+{
+"i": 189,
+"word": "sensing",
+"start": 63.74,
+"end": 64.24
+},
+{
+"i": 190,
+"word": "circuit",
+"start": 64.24,
+"end": 64.7
+},
+{
+"i": 191,
+"word": "briefly",
+"start": 64.7,
+"end": 65.18
+},
+{
+"i": 192,
+"word": "stops",
+"start": 65.18,
+"end": 65.57
+},
+{
+"i": 193,
+"word": "listening",
+"start": 65.57,
+"end": 66.06
+},
+{
+"i": 194,
+"word": "during",
+"start": 66.06,
+"end": 66.57
+},
+{
+"i": 195,
+"word": "and",
+"start": 66.57,
+"end": 66.79
+},
+{
+"i": 196,
+"word": "just",
+"start": 66.79,
+"end": 67.15
+},
+{
+"i": 197,
+"word": "after",
+"start": 67.15,
+"end": 67.47
+},
+{
+"i": 198,
+"word": "each",
+"start": 67.47,
+"end": 67.67
+},
+{
+"i": 199,
+"word": "pulse,",
+"start": 67.67,
+"end": 68.16
+},
+{
+"i": 200,
+"word": "then",
+"start": 68.44,
+"end": 68.64
+},
+{
+"i": 201,
+"word": "switches",
+"start": 68.64,
+"end": 69.08
+},
+{
+"i": 202,
+"word": "back",
+"start": 69.08,
+"end": 69.35
+},
+{
+"i": 203,
+"word": "on.",
+"start": 69.35,
+"end": 69.66
+},
+{
+"i": 204,
+"word": "But",
+"start": 70.2,
+"end": 70.33
+},
+{
+"i": 205,
+"word": "when",
+"start": 70.33,
+"end": 70.52
+},
+{
+"i": 206,
+"word": "you",
+"start": 70.52,
+"end": 70.61
+},
+{
+"i": 207,
+"word": "climb",
+"start": 70.61,
+"end": 70.94
+},
+{
+"i": 208,
+"word": "stairs,",
+"start": 70.94,
+"end": 71.57
+},
+{
+"i": 209,
+"word": "that",
+"start": 71.57,
+"end": 71.82
+},
+{
+"i": 210,
+"word": "waiting",
+"start": 71.82,
+"end": 72.22
+},
+{
+"i": 211,
+"word": "time",
+"start": 72.22,
+"end": 72.51
+},
+{
+"i": 212,
+"word": "may",
+"start": 72.51,
+"end": 72.65
+},
+{
+"i": 213,
+"word": "be",
+"start": 72.65,
+"end": 72.78
+},
+{
+"i": 214,
+"word": "too",
+"start": 72.78,
+"end": 72.99
+},
+{
+"i": 215,
+"word": "long.",
+"start": 72.99,
+"end": 73.43
+},
+{
+"i": 216,
+"word": "So",
+"start": 73.91,
+"end": 74.09
+},
+{
+"i": 217,
+"word": "you",
+"start": 74.09,
+"end": 74.32
+},
+{
+"i": 218,
+"word": "add",
+"start": 74.32,
+"end": 74.53
+},
+{
+"i": 219,
+"word": "a",
+"start": 74.53,
+"end": 74.57
+},
+{
+"i": 220,
+"word": "motion",
+"start": 74.57,
+"end": 75.05
+},
+{
+"i": 221,
+"word": "sensor",
+"start": 75.05,
+"end": 75.48
+},
+{
+"i": 222,
+"word": "that",
+"start": 75.48,
+"end": 75.64
+},
+{
+"i": 223,
+"word": "detects",
+"start": 75.64,
+"end": 76.13
+},
+{
+"i": 224,
+"word": "activity",
+"start": 76.13,
+"end": 76.79
+},
+{
+"i": 225,
+"word": "and",
+"start": 77.0,
+"end": 77.28
+},
+{
+"i": 226,
+"word": "tells",
+"start": 77.28,
+"end": 77.58
+},
+{
+"i": 227,
+"word": "the",
+"start": 77.58,
+"end": 77.68
+},
+{
+"i": 228,
+"word": "circuit",
+"start": 77.68,
+"end": 78.11
+},
+{
+"i": 229,
+"word": "to",
+"start": 78.11,
+"end": 78.23
+},
+{
+"i": 230,
+"word": "shorten",
+"start": 78.23,
+"end": 78.66
+},
+{
+"i": 231,
+"word": "the",
+"start": 78.66,
+"end": 78.74
+},
+{
+"i": 232,
+"word": "gap",
+"start": 78.74,
+"end": 79.04
+},
+{
+"i": 233,
+"word": "between",
+"start": 79.04,
+"end": 79.4
+},
+{
+"i": 234,
+"word": "pulses.",
+"start": 79.4,
+"end": 79.94
+},
+{
+"i": 235,
+"word": "There's",
+"start": 80.46,
+"end": 80.65
+},
+{
+"i": 236,
+"word": "one",
+"start": 80.65,
+"end": 80.93
+},
+{
+"i": 237,
+"word": "last",
+"start": 80.93,
+"end": 81.28
+},
+{
+"i": 238,
+"word": "problem.",
+"start": 81.28,
+"end": 81.81
+},
+{
+"i": 239,
+"word": "Body",
+"start": 82.3,
+"end": 82.62
+},
+{
+"i": 240,
+"word": "fluids",
+"start": 82.62,
+"end": 83.05
+},
+{
+"i": 241,
+"word": "would",
+"start": 83.05,
+"end": 83.23
+},
+{
+"i": 242,
+"word": "damage",
+"start": 83.23,
+"end": 83.6
+},
+{
+"i": 243,
+"word": "the",
+"start": 83.6,
+"end": 83.68
+},
+{
+"i": 244,
+"word": "electronics.",
+"start": 83.68,
+"end": 84.48
+},
+{
+"i": 245,
+"word": "So",
+"start": 84.92,
+"end": 85.07
+},
+{
+"i": 246,
+"word": "you",
+"start": 85.07,
+"end": 85.25
+},
+{
+"i": 247,
+"word": "seal",
+"start": 85.25,
+"end": 85.65
+},
+{
+"i": 248,
+"word": "the",
+"start": 85.65,
+"end": 85.74
+},
+{
+"i": 249,
+"word": "circuit",
+"start": 85.74,
+"end": 86.36
+},
+{
+"i": 250,
+"word": "and",
+"start": 86.36,
+"end": 86.51
+},
+{
+"i": 251,
+"word": "add",
+"start": 86.51,
+"end": 86.68
+},
+{
+"i": 252,
+"word": "a",
+"start": 86.68,
+"end": 86.71
+},
+{
+"i": 253,
+"word": "long-lasting",
+"start": 86.71,
+"end": 87.67
+},
+{
+"i": 254,
+"word": "lithium",
+"start": 87.67,
+"end": 88.16
+},
+{
+"i": 255,
+"word": "battery",
+"start": 88.16,
+"end": 88.72
+},
+{
+"i": 256,
+"word": "inside",
+"start": 88.72,
+"end": 89.09
+},
+{
+"i": 257,
+"word": "a",
+"start": 89.09,
+"end": 89.16
+},
+{
+"i": 258,
+"word": "titanium",
+"start": 89.16,
+"end": 89.78
+},
+{
+"i": 259,
+"word": "case,",
+"start": 89.78,
+"end": 90.23
+},
+{
+"i": 260,
+"word": "all",
+"start": 90.64,
+"end": 90.9
+},
+{
+"i": 261,
+"word": "small",
+"start": 90.9,
+"end": 91.34
+},
+{
+"i": 262,
+"word": "enough",
+"start": 91.34,
+"end": 91.55
+},
+{
+"i": 263,
+"word": "to",
+"start": 91.55,
+"end": 91.67
+},
+{
+"i": 264,
+"word": "sit",
+"start": 91.67,
+"end": 91.95
+},
+{
+"i": 265,
+"word": "beneath",
+"start": 91.95,
+"end": 92.23
+},
+{
+"i": 266,
+"word": "the",
+"start": 92.23,
+"end": 92.32
+},
+{
+"i": 267,
+"word": "skin.",
+"start": 92.32,
+"end": 92.79
+},
+{
+"i": 268,
+"word": "Now",
+"start": 93.33,
+"end": 93.61
+},
+{
+"i": 269,
+"word": "the",
+"start": 93.61,
+"end": 93.71
+},
+{
+"i": 270,
+"word": "system",
+"start": 93.71,
+"end": 94.13
+},
+{
+"i": 271,
+"word": "listens.",
+"start": 94.13,
+"end": 94.72
+},
+{
+"i": 272,
+"word": "Waits.",
+"start": 95.11,
+"end": 95.65
+},
+{
+"i": 273,
+"word": "And",
+"start": 95.99,
+"end": 96.19
+},
+{
+"i": 274,
+"word": "sends",
+"start": 96.19,
+"end": 96.55
+},
+{
+"i": 275,
+"word": "a",
+"start": 96.55,
+"end": 96.61
+},
+{
+"i": 276,
+"word": "pulse",
+"start": 96.61,
+"end": 97.03
+},
+{
+"i": 277,
+"word": "when",
+"start": 97.03,
+"end": 97.2
+},
+{
+"i": 278,
+"word": "the",
+"start": 97.2,
+"end": 97.28
+},
+{
+"i": 279,
+"word": "next",
+"start": 97.28,
+"end": 97.56
+},
+{
+"i": 280,
+"word": "beat",
+"start": 97.56,
+"end": 97.82
+},
+{
+"i": 281,
+"word": "doesn't",
+"start": 97.82,
+"end": 98.16
+},
+{
+"i": 282,
+"word": "arrive",
+"start": 98.16,
+"end": 98.49
+},
+{
+"i": 283,
+"word": "in",
+"start": 98.49,
+"end": 98.6
+},
+{
+"i": 284,
+"word": "time.",
+"start": 98.6,
+"end": 98.97
+},
+{
+"i": 285,
+"word": "Congratulations,",
+"start": 99.49,
+"end": 100.62
+},
+{
+"i": 286,
+"word": "you've",
+"start": 100.85,
+"end": 101.13
+},
+{
+"i": 287,
+"word": "built",
+"start": 101.13,
+"end": 101.38
+},
+{
+"i": 288,
+"word": "a",
+"start": 101.38,
+"end": 101.43
+},
+{
+"i": 289,
+"word": "pacemaker.",
+"start": 101.43,
+"end": 102.27
+}
+]
