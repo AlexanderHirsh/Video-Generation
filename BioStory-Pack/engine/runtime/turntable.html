@@ -1,0 +1,29 @@
+<!doctype html><html><body style="margin:0">
+<script type="importmap">{"imports":{"three":"/engine/node_modules/three/build/three.module.js","three/addons/":"/engine/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Part turntable: ?part=heart&w=&h=&views=4&dist=&clip=z (optional cut plane: keep z < value)
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeStage, heartMaterial, DEFAULT_STYLE } from './stage.js';
+const P = new URLSearchParams(location.search); const W = +P.get('w') || 720, H = +P.get('h') || 720;
+const S = makeStage(W, H, { ...DEFAULT_STYLE, ...JSON.parse(P.get('style') || '{}') }); const { THREE, scene, cam } = S;
+const specs = (P.get('parts') || P.get('part')).split(',');
+const root = new THREE.Group(); scene.add(root); const objs = [];
+for (const sp of specs) { const [part, variant] = sp.split(':');
+  const meta = await (await fetch(`/engine/parts/${part}/meta.json`)).json();
+  const mod = await import(`/engine/parts/${part}/build.js`);
+  const o = await mod.build({ THREE, GLTFLoader, heartMaterial, meta, variant, base: `/engine/parts/${part}/` }); root.add(o.root); objs.push(o); }
+const obj = { root, update: t => objs.forEach(o => o.update && o.update(t)) };
+window.objs = objs; objs.forEach(o => o.camera = cam);
+if (P.has('clip')) { const pl = new THREE.Plane(new THREE.Vector3(0, 0, -1), +P.get('clip')); obj.root.traverse(o => o.material && (o.material.clippingPlanes = [pl])); }
+const fr = P.get('frame'); const box = new THREE.Box3().setFromObject(fr ? objs[specs.findIndex(x => x.startsWith(fr))].root : obj.root); const c = box.getCenter(new THREE.Vector3()); const r = box.getSize(new THREE.Vector3()).length() / 2;
+const dist = +P.get('dist') || r / Math.sin(THREE.MathUtils.degToRad(15)) * 1.05;
+window.lookAtPoint = (p, distMm, yawDeg = 0, elev = 0, t = 0) => { obj.update(t); const a = THREE.MathUtils.degToRad(yawDeg), e = THREE.MathUtils.degToRad(elev);
+  cam.position.set(p[0] + distMm * Math.sin(a) * Math.cos(e), p[1] + distMm * Math.sin(e), p[2] + distMm * Math.cos(a) * Math.cos(e)); cam.near = distMm / 100; cam.far = distMm * 50; cam.updateProjectionMatrix(); cam.lookAt(...p); return S.render(); };
+window.view = (yawDeg, t = 0, elev = 10, zoom = 1) => {
+  obj.update && obj.update(t);
+  const a = THREE.MathUtils.degToRad(yawDeg), e = THREE.MathUtils.degToRad(elev);
+  const dd = dist * zoom; cam.position.set(c.x + dd * Math.sin(a) * Math.cos(e), c.y + dd * Math.sin(e), c.z + dd * Math.cos(a) * Math.cos(e));
+  cam.near = dd / 100; cam.far = dd * 6; cam.updateProjectionMatrix(); cam.lookAt(c); return S.render();
+};
+window.ready = true;
+</script></body></html>

@@ -1,0 +1,76 @@
+{
+ "name": "heart",
+ "units": "mm",
+ "frame": "body frame: +x patient's left, +y up, +z anterior; origin = heart centre",
+ "size_mm": "~122 x 168 (incl. great vessels) x 104",
+ "files": [
+  "heart.glb (vertex colours + _REGION,_DPACE,_DNAT,_CDIR)"
+ ],
+ "anchors": {
+  "apex": [
+   42.0,
+   -48.0,
+   18.0
+  ],
+  "RV_apex": [
+   30.0,
+   -40.0,
+   30.0
+  ],
+  "RA_centre": [
+   -42.0,
+   16.0,
+   2.0
+  ],
+  "SVC_top": [
+   -40.0,
+   100.0,
+   -4.0
+  ],
+  "tricuspid": [
+   [
+    -32.0,
+    6.0,
+    8.0
+   ],
+   [
+    -14.0,
+    -2.0,
+    16.0
+   ]
+  ],
+  "RV_target": null,
+  "SA_node": [
+   -36.0,
+   34.0,
+   8.0
+  ],
+  "AV_node": [
+   -20.0,
+   4.0,
+   2.0
+  ]
+ },
+ "clips": {
+  "paced_speed_mm_s": 450,
+  "natural_speed_mm_s": 2500,
+  "av_delay_s": 0.16,
+  "systole_s": 0.32,
+  "names": [
+   "rest",
+   "paced (wave from RV_target)",
+   "natural (atria then ventricles)",
+   "skipping = natural events with a missing beat (timeline data)"
+  ]
+ },
+ "accuracy": {
+  "contracts": [
+   "C-05",
+   "C-13",
+   "G-1",
+   "G-3"
+  ],
+  "source": "claims.md; chamber shapes are a declared simplification (no source gives geometry). Orientation per ACCURACY C-13.",
+  "notes": "Paced wave spreads slower than a natural one (cell-to-cell vs conduction system): qualitative, speeds not sourced, not shown as numbers."
+ }
+}

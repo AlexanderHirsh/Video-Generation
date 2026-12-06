@@ -1,0 +1,68 @@
+{
+ "name": "lead",
+ "units": "mm",
+ "frame": "body frame (see heart/meta.json)",
+ "files": [
+  "route.json (built by tools/parts/build_route.py)"
+ ],
+ "dims_mm": {
+  "body_diameter": 2.3,
+  "tip_to_ring": 10.0,
+  "ring_length": 3.0,
+  "helix_length": 1.8
+ },
+ "anchors": {
+  "tip": [
+   24.786012695174897,
+   -33.127016734548725,
+   29.735257943721134
+  ],
+  "vein_entry": [
+   102.0,
+   151.0,
+   6.0
+  ],
+  "generator_header": [
+   84.0,
+   122.0,
+   42.0
+  ],
+  "route": "route.json points"
+ },
+ "clips": {
+  "advance": "0..1 visible length",
+  "insulation": "0..1 (0 = bare conductor, leak shot)",
+  "helix": "0..1 extend + 4 turns",
+  "pulses": "[{t0, dir +1 paced / -1 sensed, speed_mm_s}] travelling glow"
+ },
+ "audit": {
+  "length_mm": 385.9,
+  "min_clearance_mm": 1.31,
+  "worst_at": [
+   20.8,
+   -27.9,
+   30.2
+  ],
+  "tip_to_target_mm": 0.0,
+  "pass": true,
+  "lead_radius_mm": 1.15,
+  "required_clearance_mm": 0.5,
+  "fraction_outside_lumen_checked": 0.0
+ },
+ "accuracy": {
+  "contracts": [
+   "C-01",
+   "C-02",
+   "C-03",
+   "C-04",
+   "C-06",
+   "C-07",
+   "G-1"
+  ],
+  "source": "P090013C p.46-47 (2.3 mm body, 10 mm tip-to-ring, 22 mm2 ring -> ~3 mm long, 1.8 mm helix); P930039 p.10 (polyurethane insulation, helical screw + ring electrodes)",
+  "simplifications": [
+   "pulse/sensed glow travels at a visible speed (real conduction is effectively instant)",
+   "conductor shown as a single core (real: coiled MP35N conductors)"
+  ]
+ }
+}
