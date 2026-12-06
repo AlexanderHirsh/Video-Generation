@@ -1,5 +1,5 @@
 # STATUS: pacemaker (resume from here)
-Current stage: **1 done -> waiting for the user's Stage 1 reply** (decisions below). Next: Stage 2 (style lock), blocked on ZachD Films references.
+Current stage: **3 (parts + rig), started 2026-12-06** while Stage 2 waits for the ZachD Films references (MASTER-PROMPT 1: continue with every stage that does not need them). Style tokens stay placeholders until G1.
 
 | Stage | State | Gate |
 |---|---|---|
@@ -15,17 +15,16 @@ Current stage: **1 done -> waiting for the user's Stage 1 reply** (decisions bel
 | 9 Package | not started | G3 |
 
 ## Decisions so far
-- Renderer: Three.js final + Blender bake/reference (pending your OK).
+- Renderer: Three.js final + Blender bake/reference (approved).
 - Engine reference device: 5086MRI lead (2.3 mm, 10 mm tip-to-ring, 1.8 mm helix) + Revo MRI can 45x51x8 mm (both P090013C).
 - Defaults unless you object: local pulse glow (no shock); left-side implant; single RV lead; route not labelled.
 
-## Open decisions for the user
-See the Stage 1 reply and `SCRIPT-FLAGS.md` (F1 Medtronic link, F2 "stops listening", F4 single lead, F8 left side), plus captions yes/no and how often the Patient returns.
+## User decisions (2026-12-06)
+Renderer A+C approved; one RV lead, left side, minor local pulse glow; sensing sentence cites P930039; no burned-in captions (post-edits decided after the raw video); Patient = elderly person, context not focus, on screen at start and on zoom-outs; fast zooms in/out with seamless camera switches. Recorded in `rules/STYLE-BIBLE.md` A.
 
 ## Blockers
-1. **Git push refused (403)**: the Claude GitHub App has no access to AlexanderHirsh/Video-Generation. Commits are local on `claude/keen-galileo-gng5wr` until access is fixed.
-2. Stage 2 references missing (above).
-3. Medtronic source page bot-blocks automated clients (not fixable by network allow-listing).
+1. Stage 2 references missing (above).
+2. Medtronic source page bot-blocks automated clients (not fixable by network allow-listing).
 
 ## Tools added
 `tools/align_words.py` (forced alignment), `tools/snap_words.py` (snap to pause map), `tools/validate_words.py` (drift report). Blender venv is not committed (recreate: `uv venv -p 3.13 && uv pip install bpy`).

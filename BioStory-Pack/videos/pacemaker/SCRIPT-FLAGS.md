@@ -21,3 +21,9 @@ Severity: **A** = accuracy or source issue; **B** = viewer could misread; **C** 
 
 ## Numbers now verified for on-screen scale (optional on-screen use)
 Lead 2.3 mm across; electrodes 10 mm apart; helix 1.8 mm long; generator 45 x 51 x 8 mm, 21.5 g; battery lasts 7-12 years on average. All from P090013C / P930039; see claims.md.
+
+## Resolved by the user (2026-12-06)
+- F1: cite **P930039** for the sensing sentence (S15-S16) in place of the Medtronic link; NHLBI may be cited too. script.md itself is left unchanged.
+- F4 / F7 / F8: one RV lead, patient's left side; pulse glow minor and local (illustrates pulse generation only).
+- Captions: none burned in (F11 only matters for the description/caption file).
+- F2, F3, F5, F6, F9, F10, F12-F15: defaults stand.
