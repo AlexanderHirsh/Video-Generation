@@ -3,6 +3,7 @@
 //   advance 0..1  visible length from the generator end (lead threading through the vein)
 //   insulation 0..1  fraction of the visible lead covered (0 = bare conductor for the leak shot)
 //   helix 0..1  helix extension (screw-in), rotates 4 turns while extending
+//   slip 0..1  tip pulled off the wall (B04 problem: the beating heart moves the unanchored tip)
 //   pulses [{t0, dir:+1 (paced, generator->tip) | -1 (sensed, tip->generator), speed_mm_s}]
 export async function build({ THREE, meta, base }) {
   const R = await (await fetch(base + 'route.json')).json();
@@ -14,10 +15,10 @@ export async function build({ THREE, meta, base }) {
   const mk = (r, opts) => { const g = new THREE.TubeGeometry(curve, seg, r, 20, false); const m = new THREE.Mesh(g, opts); m.castShadow = true; m.receiveShadow = true; return m; };
   // shared shader hook: arc-length window (uS0..uS1 visible) + travelling glow
   function hook(mat, kind) {
-    mat.userData.u = { uS0: { value: 0 }, uS1: { value: L }, uP: { value: -1e4 }, uPc: { value: new THREE.Color(0.1, 0.65, 1.0) }, uL: { value: L }, uW: { value: 8 } };
+    mat.userData.u = { uS0: { value: 0 }, uS1: { value: L }, uP: { value: -1e4 }, uPc: { value: new THREE.Color(0.1, 0.65, 1.0) }, uL: { value: L }, uW: { value: 8 }, uSlip: { value: new THREE.Vector3() } };
     mat.onBeforeCompile = sh => { Object.assign(sh.uniforms, mat.userData.u);
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vS; uniform float uL;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvS = uv.x * uL;');
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vS; uniform float uL; uniform vec3 uSlip;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvS = uv.x * uL; transformed += uSlip * smoothstep(uL - 25.0, uL, vS);');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vS; uniform float uS0, uS1, uP, uW; uniform vec3 uPc;')
         .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (vS < uS0 || vS > uS1) discard;')
         .replace('#include <color_fragment>', `#include <color_fragment>
@@ -51,7 +52,11 @@ export async function build({ THREE, meta, base }) {
   cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
   const bead = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthWrite: false, transparent: true }));
   bead.scale.setScalar(D.body_diameter * 4.5); bead.visible = false; bead.renderOrder = 10; root.add(bead);
-  let state = { advance: 1, insulation: 1, helix: 1, pulses: [] };
+  let state = { advance: 1, insulation: 1, helix: 1, slip: 0, pulses: [] };
+  const side = new THREE.Vector3().crossVectors(tipT, new THREE.Vector3(0, 0, 1)).normalize();
+  const slipDir = tipT.clone().multiplyScalar(-3.5).addScaledVector(side, 1.5);   // mm at slip = 1
+  const rest = new Map([[ring, ring.position.clone()], [collar, collar.position.clone()], [helixHolder, helixHolder.position.clone()]]);
+  const ringW = (x => x * x * (3 - 2 * x))(Math.min(1, Math.max(0, (L - D.tip_to_ring - (L - 25)) / 25)));
   const api = {
     root, length_mm: L, curve,
     anchors: { tip: tip.toArray(), ring: ringP.toArray(), entry: R.vein_entry, header: R.generator_header, RV_target: R.RV_target },
@@ -63,6 +68,9 @@ export async function build({ THREE, meta, base }) {
       for (const m of [insMat, coreMat]) { m.userData.u.uS1.value = vis; }
       insMat.userData.u.uS1.value = Math.min(vis, state.insulation >= 1 ? vis : state.insulation * L);
       if (state.insulation >= 1) insMat.userData.u.uS1.value = Math.min(vis, L - D.tip_to_ring - D.ring_length / 2);
+      const off = slipDir.clone().multiplyScalar(state.slip || 0);
+      for (const m of [insMat, coreMat]) m.userData.u.uSlip.value.copy(off);
+      for (const [o, p0] of rest) o.position.copy(p0).addScaledVector(off, o === ring ? ringW : 1);
       const tipVisible = vis >= L - 0.01; electrodes.forEach(e => e.visible = tipVisible);
       // helix extension: slides out of the collar and turns
       const h = state.helix; helix.position.y = (h - 1) * D.helix_length; helix.rotation.y = -h * Math.PI * 2 * 4;
@@ -73,6 +81,8 @@ export async function build({ THREE, meta, base }) {
         if (s > L + 40) continue; p = e.dir > 0 ? s : L - s; col = e.dir > 0 ? [0.1, 0.65, 1.0] : [1.0, 0.62, 0.1];
         glowE = e.dir > 0 ? Math.exp(-Math.pow((s - L) / 30, 2)) : Math.exp(-Math.pow(s / 30, 2)); }
       for (const m of [insMat, coreMat]) { m.userData.u.uP.value = p; m.userData.u.uPc.value.setRGB(...col); }
+      // threading (advance < 1): a soft white bead marks the advancing end so the thin wire reads at chest scale
+      if (state.advance > 0.001 && state.advance < 0.999 && p < -1e3) { p = vis; col = [0.85, 0.9, 1.0]; }
       bead.visible = p > -1e3 && p >= 0 && p <= vis;
       if (bead.visible) { const cam = api.camera; const q = api.pointAt(p);
         if (cam) q.addScaledVector(cam.position.clone().sub(q).normalize(), D.body_diameter * 0.75);

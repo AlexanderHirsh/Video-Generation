@@ -22,8 +22,9 @@ export async function build({ THREE, GLTFLoader, heartMaterial, meta, base, vari
   }
   // events = [{t, mode:'paced'|'natural'}] from the timeline; update(t) picks the latest started beat
   let events = [];
+  const anchorsIn = await (await fetch(base + 'anchors_in.json')).json();   // RV_target comes from the lead route build
   const api = {
-    root, anchors: meta.anchors,
+    root, anchors: { ...meta.anchors, ...anchorsIn },
     setEvents(ev) { events = [...ev].sort((a, b) => a.t - b.t); },
     update(t) {
       let b = null; for (const e of events) if (e.t <= t) b = beat(t, e.t, e.mode);

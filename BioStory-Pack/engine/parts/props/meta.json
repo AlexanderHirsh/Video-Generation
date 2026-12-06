@@ -1,0 +1,9 @@
+{
+  "name": "props",
+  "units": "mm",
+  "note": "Story props, not anatomy: loose battery (B01/B02 'why not a battery?') and a stair flight (B10 Patient climbing; proxy until the Patient exists). Generic shapes, no text, no brand marks.",
+  "variants": {"battery": "rounded cell 40 x 26 x 8 mm with a terminal tab", "stairs": "4 steps, rise 170 mm, tread 280 mm, width 900 mm"},
+  "anchors": {"battery_centre": [0, 0, 0], "stairs_top": [0, 680, -1120]},
+  "state": {"glow": "0..1 battery terminal highlight"},
+  "accuracy_source": "illustrative props (no claims)"
+}

@@ -22,14 +22,15 @@ export function ecg(ctx, W, { x, y, w, h, t, events, span = 4, alpha = 1 }) {
   ctx.fillStyle = UI_STYLE.paper; roundRect(ctx, X, Y, Wd, Hd, Hd * 0.18); ctx.fill();
   const g = (u, m, s) => Math.exp(-0.5 * ((u - m) / s) ** 2);
   const v = (tt) => { let s = 0; for (const e of events) { const u = tt - e.t; if (u < -0.3 || u > 0.7) continue;
-      if (e.kind === 'paced') s += (u >= 0 && u < 0.006 ? 1.3 : 0) + 0.9 * g(u, 0.06, 0.03) - 0.35 * g(u, 0.13, 0.035) + 0.22 * g(u, 0.36, 0.06);
+      if (e.kind === 'paced') s += (u >= 0 && u < 0.014 ? 1.3 : 0) + 0.9 * g(u, 0.06, 0.03) - 0.35 * g(u, 0.13, 0.035) + 0.22 * g(u, 0.36, 0.06);
+      else if (e.kind === 'nocapture') s += (u >= 0 && u < 0.014 ? 1.3 : 0);
       else s += 0.12 * g(u, -0.16, 0.025) - 0.12 * g(u, -0.01, 0.008) + 1.0 * g(u, 0.0, 0.010) - 0.25 * g(u, 0.02, 0.01) + 0.25 * g(u, 0.25, 0.05); }
     return s; };
   ctx.save(); ctx.beginPath(); ctx.rect(X, Y, Wd, Hd); ctx.clip();
   ctx.beginPath(); const N = Math.round(Wd); ctx.lineWidth = Math.max(2, Hd * 0.035); ctx.lineJoin = 'round'; ctx.strokeStyle = UI_STYLE.ink;
   for (let i = 0; i <= N; i++) { const tt = t - span + span * i / N; const yy = Y + Hd * 0.62 - v(tt) * Hd * 0.4; i ? ctx.lineTo(X + i, yy) : ctx.moveTo(X + i, yy); }
   ctx.stroke(); ctx.restore();
-  for (const e of events) if (e.kind === 'paced') { const px = X + Wd * (1 - (t - e.t) / span); if (px > X && px < X + Wd) { ctx.fillStyle = UI_STYLE.pace; ctx.beginPath(); ctx.arc(px, Y + Hd * 0.12, Hd * 0.05, 0, 7); ctx.fill(); } }
+  for (const e of events) if (e.kind === 'paced' || e.kind === 'nocapture') { const px = X + Wd * (1 - (t - e.t) / span); if (px > X && px < X + Wd) { ctx.fillStyle = UI_STYLE.pace; ctx.beginPath(); ctx.arc(px, Y + Hd * 0.12, Hd * 0.05, 0, 7); ctx.fill(); } }
   ctx.restore();
 }
 

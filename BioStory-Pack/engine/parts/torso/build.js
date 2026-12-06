@@ -6,5 +6,5 @@ export async function build({ THREE, GLTFLoader, meta, base, variant }) {
     g.scene.traverse(o => { if (o.isMesh) { o.material = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.55, sheen: 0.5, sheenRoughness: 0.6, side: THREE.DoubleSide }); o.castShadow = o.receiveShadow = true; } });
     root.add(g.scene); }
   let st = { opacity: 1 };
-  return { root, anchors: meta.anchors, setState(s) { st = { ...st, ...s }; root.traverse(o => { if (o.isMesh) { o.material.transparent = st.opacity < 1; o.material.opacity = st.opacity; o.material.depthWrite = st.opacity >= 1; } }); }, update() {} };
+  return { root, anchors: meta.anchors, setState(s) { st = { ...st, ...s }; root.traverse(o => { if (o.isMesh) { o.material.transparent = st.opacity < 1; o.material.side = st.opacity < 1 ? THREE.FrontSide : THREE.DoubleSide; o.material.opacity = st.opacity; o.material.depthWrite = st.opacity >= 1; } }); }, update() {} };
 }

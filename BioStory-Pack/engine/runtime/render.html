@@ -18,14 +18,19 @@ for (const p of TL.parts) {
   const meta = await (await fetch(`/engine/parts/${p.part}/meta.json`)).json();
   const mod = await import(`/engine/parts/${p.part}/build.js`);
   const o = await mod.build({ THREE, GLTFLoader, heartMaterial, meta, variant: p.variant, base: `/engine/parts/${p.part}/` });
-  o.meta = meta; o.camera = cam; scene.add(o.root); parts[p.id] = o;
+  o.meta = meta; o.camera = cam; o.holder = new THREE.Group(); o.holder.add(o.root); scene.add(o.holder); parts[p.id] = o;
+  if (p.xform) applyXform(o, p.xform);
 }
 for (const o of Object.values(parts)) o.bind && o.bind(parts);
 // one-time data: heart beat events go to every heart instance; lead pulses to the lead
 for (const [id, o] of Object.entries(parts)) {
-  if (o.setEvents && id.startsWith('heart')) o.setEvents(TL.rhythm.beats);
+  if (o.setEvents && id.startsWith('heart')) o.setEvents(TL.rhythm.beats.filter(b => b.mode !== 'nocapture'));
   if (id.startsWith('lead') && o.setState) o.setState({ pulses: TL.rhythm.pulses });
 }
+// generic transform tracks for any part: _pos [x,y,z] mm, _rot [x,y,z] deg, _scale (number) on a holder group (anchors stay in body frame,
+// except generator.centre/port which follow matrixWorld)
+function applyXform(o, x) { if (x._pos) o.holder.position.set(...x._pos); if (x._rot) o.holder.rotation.set(...x._rot.map(d => d * Math.PI / 180));
+  if (x._scale != null) o.holder.scale.setScalar(x._scale); }
 // anchors: "<partId>.<anchorName>" -> world xyz (body frame mm)
 function anchor(a) {
   if (Array.isArray(a)) return new THREE.Vector3(...a);
@@ -33,7 +38,7 @@ function anchor(a) {
   if (id.startsWith('generator') && (name === 'centre' || name === 'center')) return new THREE.Vector3().setFromMatrixPosition(o.root.matrixWorld);
   if (id.startsWith('generator') && name === 'port') return o.worldPort();
   const v = (o.anchors || {})[name] ?? (o.meta.anchors || {})[name]; if (!Array.isArray(v)) throw new Error('anchor without coords ' + a);
-  return new THREE.Vector3(...v);
+  return new THREE.Vector3(...v).applyMatrix4(o.holder.matrixWorld);
 }
 const ui = document.createElement('canvas'); ui.width = W; ui.height = H; const ctx = ui.getContext('2d');
 const proj = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
@@ -41,8 +46,9 @@ window.renderFrame = (f) => {
   const t = f / TL.fps; const shot = TL.shots.find(s => f >= s.f0 && f < s.f1) || TL.shots[TL.shots.length - 1];
   for (const [id, o] of Object.entries(parts)) {
     o.root.visible = shot.show.includes(id);
-    const tr = TL.tracks[id]; if (tr && o.setState) { const st = {}; for (const [k, keys] of Object.entries(tr)) st[k] = evalKeys(keys, t); o.setState(st); }
-    o.root.updateMatrixWorld(true);
+    const tr = TL.tracks[id]; if (tr) { const st = {}, xf = {}; for (const [k, keys] of Object.entries(tr)) (k[0] === '_' ? xf : st)[k] = evalKeys(keys, t);
+      if (o.setState && Object.keys(st).length) o.setState(st); applyXform(o, xf); }
+    o.holder.visible = o.root.visible; o.holder.updateMatrixWorld(true);
   }
   for (const o of Object.values(parts)) if (o.root.visible) o.update && o.update(t);
   const c = evalCamera(shot.camera, t, W / H, anchor);

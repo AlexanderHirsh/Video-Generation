@@ -1,0 +1,272 @@
+# shots.yaml: pacemaker, storyboard v0 (Stage 4). Human-readable version: storyboard.md.
+# Times: seconds or word anchors ("w12" = start of word 12, "w12.end", "w12-0.2"). Shots are contiguous (each ends where the next starts).
+# Camera targets: part anchors ("heart.RV_apex", "lead.tip", "generator.centre") or body-frame mm [x,y,z] (+x patient's left, +y up, +z anterior).
+# Camera grammar is PROVISIONAL until style.json is measured from the references (Stage 2): moves, durations and eases will be retimed then.
+# The Patient is a PROXY (placeholder torso) until G1.
+format: {fps: 30, width: 1080, height: 1920, voice_s: 102.269, tail_s: 1.0}
+parts:
+  - {id: torso, part: torso}
+  - {id: torso_window, part: torso, variant: window}
+  - {id: torso_pocket, part: torso, variant: pocket}
+  - {id: heart, part: heart}
+  - {id: heart_cut, part: heart, variant: cut}
+  - {id: vein, part: vein}
+  - {id: vein_cut, part: vein, variant: cut}
+  - {id: lead, part: lead}
+  - {id: generator, part: generator}
+  - {id: fx, part: fx}
+  - {id: battery, part: props, variant: battery, xform: {_pos: [78, -20, 75], _rot: [0, -20, 8]}}
+  - {id: stairs, part: props, variant: stairs}
+
+# Rhythm model (ACCURACY C-05, C-07, C-08, C-09): beats, pulses, ring, gate are GENERATED from these segments by the compile step.
+rhythm:
+  pulse_speed_mm_s: 1600
+  segments:
+    - {from: 0, to: 10.9, natural: {times: [0.35, 1.6, 4.1, 8.2, 10.4]}, paced: {times: [6.0]}}   # B01 slow + skipping; one demo pulse on "contract"
+    - {from: 10.9, to: 20.8, natural: {times: [12.2, 14.0, 16.9, 20.0]}}                           # B02 still skipping (device not connected)
+    - {from: 20.8, to: 31.2, natural: {times: [22.4, 24.0, 26.9, 28.5]}}                           # B03
+    - {from: 31.2, to: 40.3, device: {mode: on, interval_s: 1.0}}                                  # B04-B05 paced: 32.2 ... 39.2 ("contracts")
+    - {from: 40.3, to: 47.0, natural: {times: [40.9, 42.75, 45.55]}, device: {mode: on, interval_s: 2.8, sensing: false, absorb_s: 0.5}}  # B06 unneeded pulses
+    - {from: 47.0, to: 52.9, natural: {times: [48.3, 49.6, 50.9, 52.2]}, device: {mode: on, interval_s: 1.5, pulse_speed_mm_s: 600}}   # B07 signals travel back
+    - {from: 52.9, to: 61.0, natural: {times: [53.5, 55.75]}, device: {mode: on, interval_keys: [[52.9, 2.6], [55.74, 2.6], [55.75, 4.1]]}}  # B08 timer
+    - {from: 61.0, to: 63.3, device: {mode: on, interval_keys: [[61.0, 0.6], [61.01, 1.3]], echo_fools_sensor: true}}  # B09 problem
+    - {from: 63.3, to: 70.1, device: {mode: on, interval_s: 1.3, blanking_s: 0.35}}               # B09 solution: gate
+    - {from: 70.1, to: 80.3, device: {mode: on, interval_keys: [[70.1, 1.1], [77.2, 1.1], [79.4, 0.6]], blanking_s: 0.25}}  # B10 rate rises
+    - {from: 80.3, to: 93.2, device: {mode: on, interval_s: 0.85, blanking_s: 0.25}}              # B11
+    - {from: 93.2, to: 99.3, natural: {times: [94.0]}, device: {mode: on, interval_s: 2.6, blanking_s: 0.25}}  # B12 listens, waits, pulse
+    - {from: 99.3, to: 103.3, device: {mode: on, interval_s: 1.0, blanking_s: 0.25}}             # B13
+
+shots:
+  # ---------------- B01 hook (problem: slow, skipping heart; solution: a pulse makes muscle contract; why not a battery?)
+  - id: S01
+    beat: B01
+    in: 0
+    subject: Patient (proxy) wide, chest window; fast push into the heart, landing as the beat is skipped
+    show: [torso_window, heart, vein]
+    camera: {move: zoom, from: {target: [-8, 40, 0], dist: 1500, yaw: 0, elev: 4, fov: 30}, to: {target: heart.RV_apex, offset: [-10, 40, 0], dist: 300, yaw: -8, elev: 6, fov: 30}, from_at: w2, to_at: w6, ease: expoInOut}
+    ui: [{kind: ecg, at: {x: 0.08, y: 1.40, w: 0.84, h: 0.16}}]
+  - id: S02
+    beat: B01
+    in: w9-0.3
+    subject: Heart wall macro at the right ventricle; one small local pulse glow -> contraction wave on "contract"
+    show: [heart, vein]
+    camera: {move: zoom, from: {target: heart.RV_target, offset: [0, 10, 0], dist: 380, yaw: -20, elev: 10, fov: 30}, to: {target: heart.RV_target, dist: 260, yaw: -28, elev: 12, fov: 30}, to_at: w17, ease: inOut}
+  - id: S03
+    beat: B01
+    in: w24-0.4
+    subject: Pull back to the heart; a battery appears beside it ("why not a battery?"), then sits idle while the heart still skips
+    show: [heart, vein, battery]
+    camera: {move: pull, from: {target: heart.RV_apex, offset: [20, 30, 0], dist: 220, yaw: 0, elev: 6, fov: 30}, to: {target: [35, 0, 30], dist: 440, yaw: 10, elev: 8, fov: 30}, to_at: w29, ease: expoInOut}
+    tracks:
+      - {part: battery, key: _scale, keys: [[0, 0], [w29-0.15, 0], [w29+0.25, 1, out]]}
+  # ---------------- B02 (problem: a battery can't time beats; solution: circuit releases pulses, wire through a vein)
+  - id: S04
+    beat: B02
+    in: w38-0.2
+    subject: Circuit macro (generator open, no battery yet); the board ticks out short pulses on "releases short pulses"
+    show: [generator]
+    camera: {move: glide, from: {target: generator.centre, dist: 150, yaw: -6, elev: 12, fov: 30}, to: {target: generator.centre, dist: 115, yaw: 14, elev: 16, fov: 30}}
+    tracks:
+      - {part: generator, key: board_glow, keys: [[0, 0], [w44, 0], [w44+0.01, 1, step], [w44+0.25, 0, out], [w45, 0], [w45+0.01, 1, step], [w45+0.25, 0, out], [w46, 0], [w46+0.01, 1, step], [w46+0.25, 0, out]]}
+  - id: S05
+    beat: B02
+    in: w47-0.3
+    subject: Pull out to the chest (x-ray skin); the wire threads from the device through the vein into the heart
+    show: [torso, heart, vein, lead, generator]
+    camera: {move: pull, from: {target: generator.centre, dist: 160, yaw: 0, elev: 8, fov: 30}, to: {target: [25, 60, 20], dist: 700, yaw: -6, elev: 6, fov: 30}, to_at: w52, ease: expoInOut}
+    tracks:
+      - {part: torso, key: opacity, keys: [[0, 0.12]]}
+  # ---------------- B03 (problem: bare metal leaks current; solution: insulation, exposed electrodes)
+  - id: S06
+    beat: B03
+    in: w61-0.3
+    subject: Inside the vein (cut), the bare wire floats in the middle of the lumen; current leaks out along it (never touching the wall)
+    show: [vein_cut, lead, fx]
+    camera: {move: glide, from: {target: [20, 127, 8], dist: 90, yaw: -10, elev: 6, fov: 30}, to: {target: [8, 123, 7], dist: 70, yaw: 6, elev: 8, fov: 30}}
+  - id: S07
+    beat: B03
+    in: w70
+    subject: Insulation slides over the wire and the leak stops; the camera travels down the lead to the exposed tip and ring
+    show: [vein_cut, heart_cut, lead, fx]
+    camera:
+      move: travel
+      keys:
+        - {t: w70, target: [8, 123, 7], dist: 70, yaw: 6, elev: 8, fov: 30}
+        - {t: w77, target: [-40, 60, 0], dist: 120, yaw: 0, elev: 6, fov: 30, ease: inOut}
+        - {t: w82, target: lead.tip, offset: [-4, 6, 0], dist: 70, yaw: -12, elev: 10, fov: 30, ease: expoInOut}
+    labels: [{text: "electrodes", anchor: lead.tip, at: {x: 0.5, y: 1.25}, in: w88, max_s: 1.2}]
+  # ---------------- B04 (problem: the heart moves, tip slips; solution: screw anchors it)
+  - id: S08
+    beat: B04
+    in: w89-0.3
+    subject: Heart cutaway; a pulse runs down the lead and reaches the muscle at the tip
+    show: [heart_cut, lead, vein_cut]
+    camera: {move: hold, from: {target: heart.RV_apex, offset: [-25, 40, 0], dist: 340, yaw: 0, elev: 5, fov: 30}, push: 0.06}
+  - id: S09
+    beat: B04
+    in: w95-0.2
+    subject: Macro on the tip; each beat pulls the unanchored tip off the wall
+    show: [heart_cut, lead]
+    camera: {move: hold, from: {target: lead.tip, offset: [0, 4, 0], dist: 70, yaw: -12, elev: 10, fov: 30}, push: 0.05}
+  - id: S10
+    beat: B04
+    in: w102
+    subject: Closer still; the helix screws out of the tip into the wall and the tip now stays put through the beats
+    show: [heart_cut, lead]
+    camera: {move: zoom, from: {target: lead.tip, offset: [0, 4, 0], dist: 66, yaw: -12, elev: 10, fov: 30}, to: {target: lead.tip, dist: 34, yaw: -30, elev: 14, fov: 30}, to_at: w108, ease: expoInOut}
+  # ---------------- B05 payoff
+  - id: S11
+    beat: B05
+    in: w114-0.3
+    subject: Snap back to the whole heart; the paced contraction spreads out from the lead tip on "contracts"
+    show: [heart, vein, lead]
+    camera: {move: pull, from: {target: heart.RV_target, dist: 120, yaw: -20, elev: 8, fov: 30}, to: {target: heart.RV_apex, offset: [-10, 40, 0], dist: 330, yaw: -10, elev: 6, fov: 30}, to_at: w115, ease: expoInOut}
+    ui: [{kind: ecg, at: {x: 0.08, y: 1.40, w: 0.84, h: 0.16}}]
+  # ---------------- B06 problem: a natural beat just before the pulse -> unneeded pulse
+  - id: S12
+    beat: B06
+    in: w117-0.2
+    subject: Patient wide (x-ray), heart + device; the heart beats on its own and the device pulses anyway
+    show: [torso, heart, vein, lead, generator]
+    camera: {move: zoom, from: {target: [-8, 40, 0], dist: 1300, yaw: 0, elev: 4, fov: 30}, to: {target: [30, 60, 20], dist: 520, yaw: -4, elev: 6, fov: 30}, from_at: w119, to_at: w125, ease: expoInOut}
+    tracks:
+      - {part: torso, key: opacity, keys: [[40, 0.12]]}
+    ui: [{kind: ecg, at: {x: 0.08, y: 1.40, w: 0.84, h: 0.16}}]
+  - id: S13
+    beat: B06
+    in: w131-0.2
+    subject: Medium on heart + lead; the extra pulse lands on muscle that has just beaten (spike on the strip, no new contraction)
+    show: [heart, vein, lead, generator]
+    camera: {move: hold, from: {target: heart.RV_apex, offset: [10, 60, 10], dist: 420, yaw: -8, elev: 6, fov: 30}, push: 0.05}
+    ui: [{kind: ecg, at: {x: 0.08, y: 1.40, w: 0.84, h: 0.16}}]
+  # ---------------- B07 solution: sensing circuit; signals travel back up the same wire
+  - id: S14
+    beat: B07
+    in: w141-0.2
+    subject: Circuit macro; the sensing part of the board lights up
+    show: [generator]
+    camera: {move: glide, from: {target: generator.centre, dist: 130, yaw: 10, elev: 14, fov: 30}, to: {target: generator.centre, dist: 110, yaw: -6, elev: 16, fov: 30}}
+  - id: S15
+    beat: B07
+    in: w147-0.2
+    subject: Pull back along the lead; each natural beat sends an amber signal from the tip back up to the device
+    show: [torso, heart, vein, lead, generator]
+    camera: {move: pull, from: {target: generator.centre, dist: 160, yaw: 0, elev: 10, fov: 30}, to: {target: [25, 55, 20], dist: 560, yaw: -6, elev: 6, fov: 30}, to_at: w150, ease: expoInOut}
+  # ---------------- B08 solution: the timer
+  - id: S16
+    beat: B08
+    in: w158-0.3
+    subject: Heart medium with the timer ring; each beat restarts it, a natural beat resets it just before it runs out
+    show: [heart, vein, lead]
+    camera: {move: hold, from: {target: heart.RV_apex, offset: [-10, 45, 0], dist: 360, yaw: -10, elev: 6, fov: 30}, push: 0.04}
+    ui: [{kind: timerRing, at: {x: 0.80, y: 0.26, r: 0.075}}, {kind: ecg, at: {x: 0.08, y: 1.40, w: 0.84, h: 0.16}}]
+  - id: S17
+    beat: B08
+    in: w169-0.2
+    subject: Push in to the tip while the ring drains; it runs out and exactly one pulse fires
+    show: [heart_cut, lead]
+    camera: {move: zoom, from: {target: heart.RV_apex, offset: [-25, 40, 0], dist: 340, yaw: 0, elev: 5, fov: 30}, to: {target: lead.tip, offset: [-6, 10, 0], dist: 110, yaw: -10, elev: 8, fov: 30}, to_at: w175, ease: expoInOut}
+    ui: [{kind: timerRing, at: {x: 0.80, y: 0.26, r: 0.075}}, {kind: ecg, at: {x: 0.08, y: 1.40, w: 0.84, h: 0.16}}]
+  # ---------------- B09 (problem: own pulse fools the sensor; solution: gate closes during and just after each pulse)
+  - id: S18
+    beat: B09
+    in: w179-0.2
+    subject: Lead + device medium; the device's own pulse echoes back up the lead and wrongly resets the timer
+    show: [torso, heart, vein, lead, generator]
+    camera: {move: hold, from: {target: [25, 55, 20], dist: 560, yaw: -6, elev: 6, fov: 30}, push: 0.05}
+    ui: [{kind: timerRing, at: {x: 0.80, y: 0.26, r: 0.075}}]
+  - id: S19
+    beat: B09
+    in: w187-0.2
+    subject: Same view with the sensing gate; it closes at each pulse and reopens just after, so the echo is ignored
+    show: [torso, heart, vein, lead, generator]
+    camera: {move: glide, from: {target: [25, 55, 20], dist: 540, yaw: -6, elev: 6, fov: 30}, to: {target: [40, 80, 25], dist: 460, yaw: 6, elev: 8, fov: 30}}
+    ui: [{kind: timerRing, at: {x: 0.80, y: 0.26, r: 0.075}}, {kind: gate, at: {x: 0.20, y: 0.26, r: 0.065}}]
+  # ---------------- B10 (problem: climbing stairs, wait too long; solution: motion sensor shortens the gap)
+  - id: S20
+    beat: B10
+    in: w204-0.2
+    subject: Patient wide on the stairs (proxy); the timer ring stays slow while they climb
+    show: [torso, stairs]
+    camera: {move: glide, from: {target: [-8, -150, 0], dist: 2000, yaw: 28, elev: 6, fov: 30}, to: {target: [-8, -100, 0], dist: 1800, yaw: 22, elev: 8, fov: 30}}
+    tracks:
+      - {part: torso, key: opacity, keys: [[w204-0.21, 0.12], [w204-0.2, 1, step]]}
+      - {part: stairs, key: _pos, keys: [[0, [0, -470, 105]], [w207, [0, -470, 105]], [w215.end, [0, -980, 945], linear]]}
+    ui: [{kind: timerRing, at: {x: 0.80, y: 0.26, r: 0.075}}]
+  - id: S21
+    beat: B10
+    in: w216-0.2
+    subject: Fast zoom through the chest to the device; the motion sensor chip lights up
+    show: [torso, generator]
+    camera: {move: zoom, from: {target: [-8, 40, 0], dist: 1300, yaw: 0, elev: 4, fov: 30}, to: {target: generator.centre, dist: 120, yaw: 10, elev: 14, fov: 30}, to_at: w220, ease: expoInOut}
+    tracks:
+      - {part: torso, key: opacity, keys: [[73.5, 1], [w217, 1], [w218, 0]]}
+    labels: [{text: "motion sensor", at: {x: 0.5, y: 1.30}, in: w221, max_s: 1.6}]
+  - id: S22
+    beat: B10
+    in: w225-0.2
+    subject: Pull back to the Patient (x-ray); the ring now runs shorter and the paced rate rises on the strip
+    show: [torso, heart, vein, lead, generator]
+    camera: {move: pull, from: {target: generator.centre, dist: 140, yaw: 10, elev: 14, fov: 30}, to: {target: [10, 50, 10], dist: 900, yaw: 0, elev: 5, fov: 30}, to_at: w228, ease: expoInOut}
+    tracks:
+      - {part: torso, key: opacity, keys: [[76.8, 0.12]]}
+    ui: [{kind: timerRing, at: {x: 0.80, y: 0.26, r: 0.075}}, {kind: ecg, at: {x: 0.08, y: 1.40, w: 0.84, h: 0.16}}]
+  # ---------------- B11 (problem: body fluids; solution: sealed titanium case + lithium battery, small enough for under the skin)
+  - id: S23
+    beat: B11
+    in: w235-0.2
+    subject: Open circuit macro; fluid droplets land on the board
+    show: [generator, fx]
+    camera: {move: glide, from: {target: generator.centre, dist: 150, yaw: 0, elev: 10, fov: 30}, to: {target: generator.centre, dist: 118, yaw: 18, elev: 14, fov: 30}}
+  - id: S24
+    beat: B11
+    in: w245-0.2
+    subject: The board dries; the lithium battery drops in, the titanium case closes and the seam seals
+    show: [generator]
+    camera: {move: glide, from: {target: generator.centre, dist: 130, yaw: 18, elev: 14, fov: 30}, to: {target: generator.centre, dist: 150, yaw: -10, elev: 10, fov: 30}}
+  - id: S25
+    beat: B11
+    in: w260-0.3
+    subject: Pull back from the sealed device to the chest; it sits in a shallow pocket under the skin below the collarbone
+    show: [torso_pocket, generator, lead, vein]
+    camera: {move: pull, from: {target: generator.centre, dist: 140, yaw: -10, elev: 10, fov: 30}, to: {target: [40, 90, 20], dist: 700, yaw: 14, elev: 6, fov: 30}, to_at: w265, ease: expoInOut}
+  # ---------------- B12 recap: listens, waits, pulse
+  - id: S26
+    beat: B12
+    in: w268-0.2
+    subject: Patient (x-ray) with heart + device; it listens (signal back), waits (ring), ...
+    show: [torso, heart, vein, lead, generator]
+    camera: {move: hold, from: {target: [20, 60, 15], dist: 640, yaw: -4, elev: 5, fov: 30}, push: 0.05}
+    tracks:
+      - {part: torso, key: opacity, keys: [[93.0, 0.12]]}
+    ui: [{kind: timerRing, at: {x: 0.80, y: 0.26, r: 0.075}}, {kind: gate, at: {x: 0.20, y: 0.26, r: 0.065}}, {kind: ecg, at: {x: 0.08, y: 1.40, w: 0.84, h: 0.16}}]
+  - id: S27
+    beat: B12
+    in: w273-0.2
+    subject: ... and when no beat arrives in time, a pulse runs down the lead and the ventricle contracts from the tip
+    show: [heart_cut, lead, vein_cut]
+    camera: {move: zoom, from: {target: heart.RV_apex, offset: [-25, 40, 0], dist: 380, yaw: 0, elev: 5, fov: 30}, to: {target: heart.RV_apex, offset: [-15, 25, 0], dist: 260, yaw: -6, elev: 6, fov: 30}, to_at: w276, ease: inOut}
+    ui: [{kind: timerRing, at: {x: 0.80, y: 0.26, r: 0.075}}, {kind: ecg, at: {x: 0.08, y: 1.40, w: 0.84, h: 0.16}}]
+  # ---------------- B13 end
+  - id: S28
+    beat: B13
+    in: w285-0.2
+    subject: Back out to the whole Patient; steady paced beats; calm hold to the end
+    show: [torso, heart, vein, lead, generator]
+    camera: {move: pull, from: {target: heart.RV_apex, offset: [-10, 40, 0], dist: 300, yaw: -6, elev: 6, fov: 30}, to: {target: [-8, 40, 0], dist: 1400, yaw: 0, elev: 4, fov: 30}, to_at: w286, ease: expoInOut}
+    tracks:
+      - {part: torso, key: opacity, keys: [[99.0, 0.12], [w287, 0.12], [w289.end, 1]]}
+
+# Global part tracks (state over the whole video; evalKeys holds the first/last value outside the keys)
+tracks:
+      - {part: lead, key: advance, keys: [[0, 0], [w52, 0], [w60.end, 1, inOut]]}
+      - {part: lead, key: insulation, keys: [[0, 0], [w72, 0], [w76.end, 1, inOut]]}
+      - {part: lead, key: helix, keys: [[0, 0], [w107, 0], [w108.end+0.3, 1, inOut]]}
+      - {part: lead, key: slip, keys: [[0, 0], [33.2, 0], [33.45, 1, out], [33.95, 0.25], [34.2, 0.1], [34.45, 1, out], [34.95, 0.25], [35.2, 0.1], [35.45, 1, out], [35.95, 0]]}
+      - {part: generator, key: open, keys: [[0, 1], [w47-0.31, 1], [w47-0.3, 0, step], [w141-0.21, 0], [w141-0.2, 1, step], [w147-0.21, 1], [w147-0.2, 0, step], [w216-0.21, 0], [w216-0.2, 1, step], [w225-0.21, 1], [w225-0.2, 0, step], [w235-0.21, 0], [w235-0.2, 1, step], [w257, 1], [w259.end, 0, inOut]]}
+      - {part: generator, key: battery, keys: [[0, 0], [w254, 0], [w255.end, 1, out]]}
+      - {part: generator, key: seal, keys: [[0, 0], [w259, 0], [w259.end+0.2, 1], [w261, 0]]}
+      - {part: generator, key: accel, keys: [[0, 0], [w220, 0], [w221, 1], [w224.end, 1], [w225, 0]]}
+      - {part: generator, key: board_glow, keys: [[0, 0], [w145, 0], [w145.end, 1], [w147-0.25, 1], [w147-0.2, 0, step]]}
+      - {part: fx, key: leak, keys: [[0, null], [w62, {t0: 20.92, s0: 140, s1: 290, intensity: 1}], [w74, null]]}
+      - {part: fx, key: fluid, keys: [[0, null], [w239, {t0: 82.34}], [w245-0.2, null]]}

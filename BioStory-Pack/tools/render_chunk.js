@@ -28,10 +28,10 @@ const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURICom
     await p.goto(`http://localhost:${port}/engine/runtime/render.html?timeline=${encodeURIComponent(rel)}&w=${W}&h=${H}`); await p.waitForFunction('window.ready', null, { timeout: 300000 }); return p; }));
   const tSetup = Date.now();
   await Promise.all(pages.map(async (p, wi) => { for (let f = f0 + wi; f < f1; f += NW) {
-    const d = await p.evaluate(ff => renderFrame(ff), f); fs.writeFileSync(path.join(tmp, `${String(f - f0).padStart(5, '0')}.png`), Buffer.from(d.split(',')[1], 'base64')); } }));
+    const d = await p.evaluate(ff => renderFrame(ff), f); fs.writeFileSync(path.join(tmp, `${String(f).padStart(5, '0')}.png`), Buffer.from(d.split(',')[1], 'base64')); } }));
   const tRender = Date.now(); await Promise.all(browsers.map(b => b.close())); srv.close();
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(TL.fps), '-i', path.join(tmp, '%05d.png'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(TL.fps), '-start_number', String(f0), '-i', path.join(tmp, '%05d.png'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT]);
   fs.writeFileSync(hashFile, hash);
   if (!opt('keep-png')) fs.rmSync(tmp, { recursive: true, force: true });
   const n = f1 - f0; console.log(JSON.stringify({ chunk: OUT, frames: n, W, H, workers: NW, setup_s: (tSetup - t0) / 1000, render_s: (tRender - tSetup) / 1000, s_per_frame: +((tRender - tSetup) / 1000 / n).toFixed(3), encode_s: (Date.now() - tRender) / 1000, hash }));

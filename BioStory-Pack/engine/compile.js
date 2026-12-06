@@ -16,7 +16,7 @@ function T(x) {
 }
 const dur = F.duration_s ?? voiceEnd + F.tail_s; const NF = Math.round(dur * F.fps);
 // ---- shots (contiguous: each shot ends where the next starts)
-const shots = SH.shots.map(s => ({ ...s, tin: T(s.in?.anchor ?? s.in) + (s.in?.offset_s || 0) }));
+const shots = SH.shots.map(s => ({ ...s, tin: typeof s.in === "object" && s.in ? T(s.in.anchor) + (s.in.offset_s || 0) : T(s.in) }));
 shots.sort((a, b) => a.tin - b.tin); shots[0].tin = 0;
 const out = shots.map((s, i) => {
   const f0 = Math.round(s.tin * F.fps), f1 = i + 1 < shots.length ? Math.round(shots[i + 1].tin * F.fps) : NF;
@@ -31,7 +31,7 @@ const out = shots.map((s, i) => {
 });
 // ---- tracks: per part id, per state key, keyframes [[t, value, ease]]
 const tracks = {};
-for (const s of SH.shots) for (const tr of s.tracks || []) {
+for (const tr of [...(SH.tracks || []), ...SH.shots.flatMap(s => s.tracks || [])]) {
   const p = (tracks[tr.part] ||= {}); const k = (p[tr.key] ||= []);
   for (const [tt, v, e] of tr.keys) k.push([T(tt), v, e || 'inOut']);
 }
@@ -47,7 +47,9 @@ for (const seg of SH.rhythm?.segments || []) {
   let N = [];
   if (nat?.times) N = nat.times.map(T);
   else if (nat?.bpm) { const rr = 60 / nat.bpm; let k = 0; for (let t = a + (nat.phase_s || 0); t < b; t += rr * (nat.jitter ? nat.jitter[k % nat.jitter.length] : 1), k++) if (!(nat.skip || []).includes(k % (nat.cycle || 1e9))) N.push(t); }
+  for (const t of (seg.paced?.times || []).map(T)) R.beats.push({ t, mode: 'paced' });     // one-off paced beats (B01 demo: no lead yet)
   if (!dev || dev.mode === 'off') { N.forEach(t => R.beats.push({ t, mode: 'natural' })); continue; }
+  const SPD = dev.pulse_speed_mm_s ?? PULSE_SPEED;
   const iv = t => dev.interval_keys ? evalLin(dev.interval_keys.map(([x, v]) => [T(x), v]), t) : dev.interval_s;
   let last = a; R.ring.push([a - 0.001, 0, 'step'], [a, 0, 'step']); let ni = 0;
   while (true) {
@@ -55,16 +57,18 @@ for (const seg of SH.rhythm?.segments || []) {
     const inBlank = (x) => dev.blanking_s && R.beats.some(q => q.mode === 'paced' && x >= q.t && x < q.t + dev.blanking_s);
     if (n !== undefined && n < e && n < b) {
       if (dev.sensing === false) { R.beats.push({ t: n, mode: 'natural' }); ni++; R.log.push(['natural_unsensed', n]); continue; }   // B06 problem: device does not know
-      R.beats.push({ t: n, mode: 'natural' }); R.pulses.push({ t0: n, dir: -1, speed_mm_s: PULSE_SPEED });
+      R.beats.push({ t: n, mode: 'natural' }); R.pulses.push({ t0: n, dir: -1, speed_mm_s: SPD });
       R.ring.push([n - 0.001, Math.min(1, (n - last) / iv(last)), 'linear'], [n, 0, 'step']); flash(R.resetFlash, n); flash(R.senseFlash, n, 0.3);
       last = n; ni++; R.log.push(['sensed_reset', n]); continue;
     }
     if (e >= b) { R.ring.push([b, Math.min(1, (b - last) / iv(last)), 'linear']); break; }
     // timer ran out: exactly one pulse, ring restarts (C-08)
-    R.beats.push({ t: e, mode: 'paced' }); R.pulses.push({ t0: e - LEAD_L / PULSE_SPEED, dir: 1, speed_mm_s: PULSE_SPEED });
-    R.ring.push([e - 0.001, 1, 'linear'], [e, 0, 'step']); flash(R.pulseFlash, e, 0.3); R.log.push(['paced', e]);
+    // a pulse landing within absorb_s of an unsensed natural beat finds refractory muscle: spike on the ECG, no contraction (B06)
+    const refr = dev.sensing === false && R.beats.some(q => q.mode === 'natural' && e > q.t && e - q.t < (dev.absorb_s ?? 0.45));
+    R.beats.push({ t: e, mode: refr ? 'nocapture' : 'paced' }); R.pulses.push({ t0: e - LEAD_L / SPD, dir: 1, speed_mm_s: SPD });
+    R.ring.push([e - 0.001, 1, 'linear'], [e, 0, 'step']); flash(R.pulseFlash, e, 0.3); R.log.push([refr ? 'nocapture' : 'paced', e]);
     if (dev.blanking_s) R.gate.push([e - 0.06, 1, 'step'], [e - 0.02, 0, 'out'], [e + dev.blanking_s, 0, 'step'], [e + dev.blanking_s + 0.15, 1, 'out']);
-    else if (dev.echo_fools_sensor) { const x = e + 0.08; R.pulses.push({ t0: x, dir: -1, speed_mm_s: PULSE_SPEED }); flash(R.resetFlash, x); R.log.push(['false_reset_by_own_pulse', x]);
+    else if (dev.echo_fools_sensor) { const x = e + 0.08; R.pulses.push({ t0: x, dir: -1, speed_mm_s: SPD }); flash(R.resetFlash, x); R.log.push(['false_reset_by_own_pulse', x]);
       R.ring.push([x - 0.001, Math.min(1, 0.08 / iv(e)), 'linear'], [x, 0, 'step']); last = x; }
     if (!dev.echo_fools_sensor || dev.blanking_s) last = e;
     while (N[ni] !== undefined && N[ni] < last + (dev.absorb_s ?? 0.35)) ni++;     // a natural beat right after a paced one is absorbed (refractory heart)
