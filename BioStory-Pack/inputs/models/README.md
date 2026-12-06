@@ -1,0 +1,1 @@
+Optional. Drop clean GLB/OBJ meshes here (a heart, a body) with `<file>.licence.txt` saying who made it and under what licence. Without a licence note a model is ignored. If this folder is empty, every part is built procedurally in Stage 3.
