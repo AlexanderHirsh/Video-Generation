@@ -1,0 +1,97 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+
+const P = new URLSearchParams(location.search);
+const W = +P.get('w'), H = +P.get('h');
+const mode = P.get('mode') || 'A';           // A = realtime effects, C = baked AO texture, no GTAO pass
+const S = await (await fetch('/spec.json')).json();
+const c3 = a => new THREE.Color().setRGB(a[0], a[1], a[2], THREE.SRGBColorSpace);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+RectAreaLightUniformsLib.init();
+
+const scene = new THREE.Scene();
+scene.background = c3(S.background);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const cam = new THREE.PerspectiveCamera(S.camera.fov_v_deg, W / H, 0.01, 20);
+cam.position.fromArray(S.camera.pos); cam.lookAt(new THREE.Vector3().fromArray(S.camera.target));
+
+// lights: rect area lights for soft look + one shadow-casting directional matched to key
+for (const k of ['key', 'fill', 'rim']) {
+  const L = S[k]; const r = new THREE.RectAreaLight(0xffffff, L.power_w / 60, L.size, L.size);
+  r.position.fromArray(L.pos); r.lookAt(0, 0.05, 0); scene.add(r);
+}
+const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+sun.position.fromArray(S.key.pos); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 8; sun.shadow.blurSamples = 16; sun.shadow.bias = -0.0005;
+Object.assign(sun.shadow.camera, { left: -0.4, right: 0.4, top: 0.5, bottom: -0.5, near: 0.5, far: 4 });
+scene.add(sun);
+
+let aoMap = null;
+if (mode === 'C') { aoMap = await new THREE.TextureLoader().loadAsync('/baked_ao_torso.png'); aoMap.flipY = false; aoMap.channel = 0; }
+
+// torso: capsule with front cut away (clipping plane), double-sided so the inside reads
+const torsoMat = new THREE.MeshPhysicalMaterial({ color: c3(S.torso.color), roughness: 0.55, sheen: 0.4, sheenRoughness: 0.6,
+  side: THREE.DoubleSide, clippingPlanes: [new THREE.Plane(new THREE.Vector3(0, 0, -1), S.torso.cut_z)], aoMap, aoMapIntensity: 1.0 });
+renderer.localClippingEnabled = true;
+const torso = new THREE.Mesh(new THREE.CapsuleGeometry(S.torso.radius, S.torso.half_len * 2, 16, 64), torsoMat);
+if (mode === 'C') { const g = await new GLTFLoader().loadAsync('/torso.glb'); let m; g.scene.traverse(o => o.isMesh && (m = o));
+  torso.geometry = m.geometry; torsoMat.clippingPlanes = []; m.updateWorldMatrix(true,false); torso.geometry.applyMatrix4(m.matrixWorld); }
+torso.castShadow = torso.receiveShadow = true; scene.add(torso);
+
+const heart = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64),
+  new THREE.MeshPhysicalMaterial({ color: c3(S.heart.color), roughness: 0.38, clearcoat: 0.3, clearcoatRoughness: 0.4 }));
+heart.position.fromArray(S.heart.pos); heart.rotation.z = THREE.MathUtils.degToRad(S.heart.rot_z_deg);
+heart.castShadow = heart.receiveShadow = true; scene.add(heart);
+
+const can = new THREE.Mesh(new THREE.CapsuleGeometry(S.can.size[2], S.can.size[0] - S.can.size[2] * 2, 8, 32),
+  new THREE.MeshPhysicalMaterial({ color: c3(S.can.color), metalness: 0.9, roughness: 0.3 }));
+can.position.fromArray(S.can.pos); can.rotation.z = Math.PI / 2; can.scale.set(1, 1, 0.5);
+can.castShadow = true; scene.add(can);
+
+const curve = new THREE.CatmullRomCurve3(S.lead.points.map(p => new THREE.Vector3().fromArray(p)));
+const lead = new THREE.Mesh(new THREE.TubeGeometry(curve, 200, S.lead.radius, 16),
+  new THREE.MeshPhysicalMaterial({ color: c3(S.lead.color), roughness: 0.35, clearcoat: 0.5 }));
+lead.castShadow = true; scene.add(lead);
+
+const tipMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: c3(S.tip.emit) });
+const tip = new THREE.Mesh(new THREE.SphereGeometry(S.tip.radius, 32, 16), tipMat);
+tip.position.copy(curve.getPoint(1)); scene.add(tip);
+
+const composer = new EffectComposer(renderer);
+composer.setPixelRatio(1); composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, cam));
+if (mode === 'A') { const ao = new GTAOPass(scene, cam, W, H); ao.blendIntensity = 0.9; composer.addPass(ao); }
+composer.addPass(new BokehPass(scene, cam, { focus: S.camera.focus_dist, aperture: 0.004, maxblur: 0.006 }));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.25, 0.4, 0.92));
+composer.addPass(new OutputPass());
+
+// deterministic frame = f(t): heartbeat scale + tip glow
+window.renderAt = (t) => {
+  const beat = 1 + 0.06 * Math.max(0, Math.sin(2 * Math.PI * 1.2 * t)) ** 3;
+  heart.scale.set(S.heart.scale[0] * beat, S.heart.scale[1] * beat, S.heart.scale[2] * beat);
+  tipMat.emissiveIntensity = S.tip.strength * (0.6 + 0.4 * Math.cos(2 * Math.PI * 1.2 * t));
+  composer.render();
+  const gl = renderer.getContext(); gl.finish();
+  return renderer.domElement.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>
