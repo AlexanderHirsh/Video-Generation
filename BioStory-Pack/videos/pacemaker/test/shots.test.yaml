@@ -1,0 +1,33 @@
+# Engine test (Stage 3): not the storyboard. Exercises parts, camera scale travel, rhythm model, UI and FX.
+format: {fps: 30, width: 1080, height: 1920, duration_s: 9.0, tail_s: 0}
+parts:
+  - {id: torso_window, part: torso, variant: window}
+  - {id: heart, part: heart}
+  - {id: heart_cut, part: heart, variant: cut}
+  - {id: vein_cut, part: vein, variant: cut}
+  - {id: lead, part: lead}
+  - {id: generator, part: generator}
+  - {id: fx, part: fx}
+rhythm:
+  segments:
+    - {from: 0, to: 3.0, natural: {times: [0.3, 1.9]}}                       # slow, skipping
+    - {from: 3.0, to: 6.0, natural: {times: [3.9]}, device: {mode: on, interval_s: 1.0, blanking_s: 0.25}}
+shots:
+  - id: T1
+    in: 0
+    show: [torso_window, heart, vein_cut, lead, generator]
+    camera: {move: zoom, from: {target: [ -8, 40, 0 ], dist: 1500, yaw: 0, elev: 4, fov: 30}, to: {target: heart.RV_apex, dist: 330, yaw: -8, elev: 6, fov: 30}, from_at: 0.6, ease: expoInOut}
+  - id: T2
+    in: 3.0
+    show: [heart_cut, lead]
+    camera: {move: hold, from: {target: heart.RV_apex, offset: [-25, 30, 0], dist: 380, yaw: 0, elev: 5, fov: 30}, push: 0.04}
+    ui: [{kind: timerRing, at: {x: 0.78, y: 0.30, r: 0.07}}, {kind: ecg, at: {x: 0.08, y: 1.36, w: 0.84, h: 0.16}}, {kind: gate, at: {x: 0.22, y: 0.30, r: 0.06}}]
+    labels: [{text: "electrode", anchor: lead.tip, at: {x: 0.5, y: 1.2}, in: 3.4, max_s: 2.2}]
+  - id: T3
+    in: 6.0
+    show: [generator, fx]
+    camera: {move: glide, from: {target: generator.centre, dist: 160, yaw: 0, elev: 10, fov: 30}, to: {target: generator.centre, dist: 120, yaw: 18, elev: 14, fov: 30}}
+    tracks:
+      - {part: generator, key: open, keys: [[6.0, 0], [6.6, 1]]}
+      - {part: generator, key: accel, keys: [[6.8, 0], [7.2, 1]]}
+      - {part: fx, key: fluid, keys: [[0, null], [7.5, {t0: 7.5}]]}

@@ -1,0 +1,66 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"/engine/node_modules/three/build/three.module.js","three/addons/":"/engine/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Shot renderer: ?timeline=/videos/<slug>/timeline.json&w=&h=  -> window.renderFrame(f) returns a PNG dataURL.
+// Frame = pure function of timeline + f (no wall-clock, no randomness).
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeStage, heartMaterial, DEFAULT_STYLE } from './stage.js';
+import { evalKeys, evalCamera } from './timeline.js';
+import * as UI from './ui.js';
+const P = new URLSearchParams(location.search);
+const TL = await (await fetch(P.get('timeline'))).json();
+const W = +P.get('w') || TL.width, H = +P.get('h') || TL.height;
+let style = DEFAULT_STYLE; try { style = { ...DEFAULT_STYLE, ...(await (await fetch(TL.style || '/videos/' + TL.slug + '/style.json')).json()).tokens }; } catch (e) {}
+if (TL.flat) style = { ...style, gtao: 0, bloom: [0, 0.3, 9], dof: null };
+const S = makeStage(W, H, style); const { THREE, scene, cam } = S;
+const parts = {};
+for (const p of TL.parts) {
+  const meta = await (await fetch(`/engine/parts/${p.part}/meta.json`)).json();
+  const mod = await import(`/engine/parts/${p.part}/build.js`);
+  const o = await mod.build({ THREE, GLTFLoader, heartMaterial, meta, variant: p.variant, base: `/engine/parts/${p.part}/` });
+  o.meta = meta; o.camera = cam; scene.add(o.root); parts[p.id] = o;
+}
+for (const o of Object.values(parts)) o.bind && o.bind(parts);
+// one-time data: heart beat events go to every heart instance; lead pulses to the lead
+for (const [id, o] of Object.entries(parts)) {
+  if (o.setEvents && id.startsWith('heart')) o.setEvents(TL.rhythm.beats);
+  if (id.startsWith('lead') && o.setState) o.setState({ pulses: TL.rhythm.pulses });
+}
+// anchors: "<partId>.<anchorName>" -> world xyz (body frame mm)
+function anchor(a) {
+  if (Array.isArray(a)) return new THREE.Vector3(...a);
+  const [id, name] = a.split('.'); const o = parts[id]; if (!o) throw new Error('unknown anchor part ' + a);
+  if (id.startsWith('generator') && (name === 'centre' || name === 'center')) return new THREE.Vector3().setFromMatrixPosition(o.root.matrixWorld);
+  if (id.startsWith('generator') && name === 'port') return o.worldPort();
+  const v = (o.anchors || {})[name] ?? (o.meta.anchors || {})[name]; if (!Array.isArray(v)) throw new Error('anchor without coords ' + a);
+  return new THREE.Vector3(...v);
+}
+const ui = document.createElement('canvas'); ui.width = W; ui.height = H; const ctx = ui.getContext('2d');
+const proj = v => { const p = v.clone().project(cam); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+window.renderFrame = (f) => {
+  const t = f / TL.fps; const shot = TL.shots.find(s => f >= s.f0 && f < s.f1) || TL.shots[TL.shots.length - 1];
+  for (const [id, o] of Object.entries(parts)) {
+    o.root.visible = shot.show.includes(id);
+    const tr = TL.tracks[id]; if (tr && o.setState) { const st = {}; for (const [k, keys] of Object.entries(tr)) st[k] = evalKeys(keys, t); o.setState(st); }
+    o.root.updateMatrixWorld(true);
+  }
+  for (const o of Object.values(parts)) if (o.root.visible) o.update && o.update(t);
+  const c = evalCamera(shot.camera, t, W / H, anchor);
+  cam.fov = c.fov; cam.aspect = W / H; cam.position.copy(c.pos); cam.up.set(0, 1, 0); cam.lookAt(c.target);
+  cam.near = Math.max(0.5, c.dist / 200); cam.far = c.dist * 40; cam.updateProjectionMatrix();
+  if (S.bokeh) { S.bokeh.uniforms.focus.value = c.dist; }
+  S.render();
+  ctx.clearRect(0, 0, W, H); ctx.drawImage(S.renderer.domElement, 0, 0);
+  for (const u of shot.ui || []) {
+    const a = evalKeys(u.alpha || [[0, 1]], t); if (a <= 0.001) continue;
+    if (u.kind === 'timerRing') UI.timerRing(ctx, W, { ...u.at, progress: evalKeys(TL.rhythm.ring, t), resetFlash: evalKeys(TL.rhythm.resetFlash, t), pulseFlash: evalKeys(TL.rhythm.pulseFlash, t), alpha: a, label: u.label });
+    if (u.kind === 'ecg') UI.ecg(ctx, W, { ...u.at, t, events: TL.rhythm.beats.map(b => ({ t: b.t, kind: b.mode })), alpha: a });
+    if (u.kind === 'gate') UI.gate(ctx, W, { ...u.at, open: evalKeys(TL.rhythm.gate, t), active: evalKeys(TL.rhythm.senseFlash, t), alpha: a });
+    if (u.kind === 'label') UI.label(ctx, W, { ...u.at, text: u.text, enter: a, anchorPx: u.anchor ? proj(anchor(u.anchor)) : null });
+  }
+  if (TL.burn) { ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, H - H * 0.035, W, H * 0.035); ctx.fillStyle = '#fff'; ctx.font = `${Math.round(H * 0.022)}px monospace`;
+    ctx.textBaseline = 'middle'; ctx.fillText(`${shot.id}  ${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(2).padStart(5, '0')}  f${f}`, W * 0.02, H - H * 0.0175); }
+  return ui.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>

@@ -1,3 +1,1 @@
-{ "name": "biostory-engine", "private": true, "version": "0.0.0",
-  "description": "Seed only (Stage 0 bake-off). The engine proper is built in Stage 3.",
-  "dependencies": { "three": "0.187.0" } }
+{"name":"biostory-engine","private":true,"version":"0.0.0","description":"Seed only (Stage 0 bake-off). The engine proper is built in Stage 3.","dependencies":{"three":"0.187.0","yaml":"^2.9.1"}}

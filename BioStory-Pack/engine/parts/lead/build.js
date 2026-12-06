@@ -8,7 +8,7 @@ export async function build({ THREE, meta, base }) {
   const R = await (await fetch(base + 'route.json')).json();
   const pts = R.points.map(p => new THREE.Vector3(...p));
   const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
-  const L = R.arc_mm[R.arc_mm.length - 1];
+  const L = curve.getLength();            // arc length of the rendered curve (TubeGeometry uv.x is arc-length uniform)
   const D = meta.dims_mm; const root = new THREE.Group(); root.name = 'lead';
   const seg = Math.round(L * 2);
   const mk = (r, opts) => { const g = new THREE.TubeGeometry(curve, seg, r, 20, false); const m = new THREE.Mesh(g, opts); m.castShadow = true; m.receiveShadow = true; return m; };
@@ -33,7 +33,7 @@ export async function build({ THREE, meta, base }) {
   // electrodes near the tip
   const tip = pts[pts.length - 1].clone(); const tdir = new THREE.Vector3(...R.tip_dir).normalize();
   const metal = new THREE.MeshPhysicalMaterial({ color: 0xd8dade, metalness: 1.0, roughness: 0.22, emissive: 0x000000 });
-  const ringU = curve.getUtoTmapping(0, L - D.tip_to_ring); const ringP = curve.getPointAt(ringU), ringT = curve.getTangentAt(ringU);
+  const ringU = (L - D.tip_to_ring) / L; const ringP = curve.getPointAt(ringU), ringT = curve.getTangentAt(ringU);
   const ring = new THREE.Mesh(new THREE.CylinderGeometry(D.body_diameter / 2 + 0.05, D.body_diameter / 2 + 0.05, D.ring_length, 32, 1, true), metal.clone());
   ring.position.copy(ringP); ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), ringT); root.add(ring);
   const tipT = curve.getTangentAt(1);
@@ -55,7 +55,8 @@ export async function build({ THREE, meta, base }) {
   const api = {
     root, length_mm: L, curve,
     anchors: { tip: tip.toArray(), ring: ringP.toArray(), entry: R.vein_entry, header: R.generator_header, RV_target: R.RV_target },
-    pointAt(s) { return curve.getPointAt(curve.getUtoTmapping(0, Math.max(0, Math.min(L, s)))); },
+    pointAt(s) { return curve.getPointAt(Math.max(0, Math.min(1, s / L))); },
+    tangentAt(s) { return curve.getTangentAt(Math.max(0, Math.min(1, s / L))); },
     setState(s) { state = { ...state, ...s }; },
     update(t) {
       const vis = state.advance * L;
